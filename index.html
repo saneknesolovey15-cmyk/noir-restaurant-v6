@@ -452,6 +452,10 @@ footer .links a:hover{color:var(--gold2)}
 @media(max-width:760px){.footer{padding:54px 0 24px}.footer-top{grid-template-columns:1fr 1fr;gap:35px;padding-bottom:38px}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column;gap:12px}}
 @media(max-width:420px){.footer-top{grid-template-columns:1fr;gap:28px}.footer-brand{grid-column:auto}}
 
+/* Booking demo confirmation and disclosure */
+.booking-demo-note{margin-top:12px;color:var(--muted);font-size:.78rem;line-height:1.6}
+.result.good .ok{border-color:var(--gold);color:var(--gold)}
+.result.good .acts .btn{min-width:190px}
 </style>
 </head>
 <body>
@@ -598,8 +602,17 @@ footer .links a:hover{color:var(--gold2)}
         <div class="field"><label for="note" data-i18n="f.note"></label><textarea id="note" name="note" data-i18n-ph="ph.note" maxlength="500"></textarea></div>
         <input class="hp" type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn solid" type="submit" id="submitBtn" data-i18n="f.submit"></button>
-        
+        <p class="booking-demo-note" data-i18n="demo.note"></p>
       </form>
+
+      <div class="panel-box result good" id="successBox" role="status" aria-live="polite">
+        <div class="ok">✓</div>
+        <h3 data-i18n="demo.title"></h3>
+        <p data-i18n="demo.text"></p>
+        <div class="acts">
+          <button class="btn" type="button" id="retry" data-i18n="ok.again"></button>
+        </div>
+      </div>
 
       <div class="panel-box result bad" id="failBox" role="alert">
         <div class="ok">!</div>
@@ -743,9 +756,12 @@ ru:{
 'f.name':'Имя','f.phone':'Телефон','f.email':'E-mail','f.date':'Дата','f.guests':'Гостей','f.time':'Время','f.note':'Пожелания','ph.name':'Ваше имя','ph.note':'Повод, аллергии, детское кресло…',
 'e.name':'Укажите имя','e.phone':'Введите корректный телефон','e.email':'Введите корректный e-mail','e.date':'Выберите дату','e.time':'Выберите время',
 'f.submit':'Отправить заявку','f.sending':'Отправляем…','f.pickdate':'Сначала выберите дату','f.noslots':'Нет доступных демонстрационных времён. Для реальной брони свяжитесь с рестораном.','f.more10':'Больше 10 — компания',
-'ok.title':'Спасибо!','ok.text':'{name}, ваша заявка на {date} в {time} для {guests} гостей отправлена.','ok.again':'Новая бронь',
+'ok.title':'Спасибо!','ok.text':'Демо-заявка проверена, но не отправлена и не сохранена.','ok.again':'Новая бронь',
 'err.title':'Не удалось отправить','err.text':'Это демонстрационная форма. Она проверяет заполнение, но не отправляет и не сохраняет ваши данные. Для реальных заявок требуется отдельный серверный сервис.','err.mail':'Контакты ресторана','err.retry':'Попробовать снова','err.wait':'Подождите немного перед повторной отправкой.',
 'ar.text':'Это демонстрационный сайт. Заявка не отправлена.',
+'demo.note':'Демо-режим: данные не отправляются и не сохраняются.',
+'demo.title':'Тест бронирования пройден',
+'demo.text':'Форма заполнена корректно. Это демонстрация: заявка не отправлена, стол не забронирован, данные не сохранены.',
 'con.eyebrow':'Контакты','con.h2':'Как нас <em>найти</em>','con.addr':'Адрес','con.phone':'Телефон','con.email':'E-mail','con.hours':'Часы работы','con.hourstext':'Пн–Чт 17:00–23:30 · Пт–Сб до 01:00<br>Вс 12:00–22:00','con.showmap':'Показать карту','con.mapnote':'Friedrichstraße 112, Berlin-Mitte',
 'foot.imp':'Impressum','foot.priv':'Datenschutz','foot.demo':'Демонстрационный сайт',
 'footer.tagline':'Современная кухня.<br>Место для особенных вечеров.','footer.legal':'Юридическая информация','footer.rights':'Все права защищены.','footer.designed':'Создано для незабываемых вечеров.',
@@ -774,9 +790,12 @@ de:{
 'f.name':'Name','f.phone':'Telefon','f.email':'E-Mail','f.date':'Datum','f.guests':'Personen','f.time':'Uhrzeit','f.note':'Wünsche','ph.name':'Ihr Name','ph.note':'Anlass, Allergien, Kinderstuhl …',
 'e.name':'Bitte Namen angeben','e.phone':'Bitte gültige Telefonnummer eingeben','e.email':'Bitte gültige E-Mail eingeben','e.date':'Bitte Datum wählen','e.time':'Bitte Uhrzeit wählen',
 'f.submit':'Anfrage senden','f.sending':'Wird gesendet …','f.pickdate':'Bitte zuerst ein Datum wählen','f.noslots':'Keine Demo-Zeiten verfügbar. Für eine echte Reservierung kontaktieren Sie bitte das Restaurant.','f.more10':'Mehr als 10 — Gesellschaft',
-'ok.title':'Vielen Dank!','ok.text':'{name}, Ihre Anfrage für den {date} um {time} Uhr für {guests} Personen wurde gesendet.','ok.again':'Neue Reservierung',
+'ok.title':'Vielen Dank!','ok.text':'Die Demo-Anfrage wurde geprüft, aber nicht gesendet oder gespeichert.','ok.again':'Neue Reservierung',
 'err.title':'Senden fehlgeschlagen','err.text':'Dies ist ein Demo-Formular. Es prüft nur die Eingaben und sendet oder speichert keine Daten. Für echte Anfragen ist ein separater serverseitiger Dienst erforderlich.','err.mail':'Restaurantkontakt','err.retry':'Erneut versuchen','err.wait':'Bitte warten Sie kurz, bevor Sie erneut senden.',
 'ar.text':'Dies ist eine Demo-Website. Es wurde keine Anfrage gesendet.',
+'demo.note':'Demo-Modus: Daten werden weder gesendet noch gespeichert.',
+'demo.title':'Buchungstest erfolgreich',
+'demo.text':'Das Formular wurde erfolgreich ausgefüllt. Dies ist nur eine Demo: Es wurde keine Anfrage gesendet, kein Tisch reserviert und keine Daten gespeichert.',
 'con.eyebrow':'Kontakt','con.h2':'So <em>finden Sie uns</em>','con.addr':'Adresse','con.phone':'Telefon','con.email':'E-Mail','con.hours':'Öffnungszeiten','con.hourstext':'Mo–Do 17:00–23:30 · Fr–Sa bis 01:00<br>So 12:00–22:00','con.showmap':'Karte anzeigen','con.mapnote':'Friedrichstraße 112, Berlin-Mitte',
 'foot.imp':'Impressum','foot.priv':'Datenschutz','foot.demo':'Demo-Website',
 'footer.tagline':'Contemporary dining.<br>Ein Ort für besondere Abende.','footer.legal':'Rechtliches','footer.rights':'Alle Rechte vorbehalten.','footer.designed':'Für unvergessliche Abende gestaltet.',
@@ -805,9 +824,12 @@ en:{
 'f.name':'Name','f.phone':'Phone','f.email':'E-mail','f.date':'Date','f.guests':'Guests','f.time':'Time','f.note':'Requests','ph.name':'Your name','ph.note':'Occasion, allergies, high chair …',
 'e.name':'Please enter your name','e.phone':'Please enter a valid phone number','e.email':'Please enter a valid e-mail','e.date':'Please choose a date','e.time':'Please choose a time',
 'f.submit':'Send request','f.sending':'Sending …','f.pickdate':'Please choose a date first','f.noslots':'No demo time slots are available. Contact the restaurant for a real reservation.','f.more10':'More than 10 — group',
-'ok.title':'Thank you!','ok.text':'{name}, your request for {date} at {time} for {guests} guests has been sent.','ok.again':'New booking',
+'ok.title':'Thank you!','ok.text':'The demo request was validated but not sent or stored.','ok.again':'New booking',
 'err.title':'Could not send','err.text':'This is a demo form. It validates the fields but does not send or store your data. A separate server-side service is required for real requests.','err.mail':'Restaurant contact','err.retry':'Try again','err.wait':'Please wait a moment before sending again.',
 'ar.text':'This is a demo website. No request has been sent.',
+'demo.note':'Demo mode: your details are not sent or stored.',
+'demo.title':'Booking test successful',
+'demo.text':'The form was completed successfully. This is a demo only: no request was sent, no table was booked and no data was stored.',
 'con.eyebrow':'Contact','con.h2':'How to <em>find us</em>','con.addr':'Address','con.phone':'Phone','con.email':'E-mail','con.hours':'Opening hours','con.hourstext':'Mon–Thu 5–11:30 pm · Fri–Sat until 1 am<br>Sun 12–10 pm','con.showmap':'Show map','con.mapnote':'Friedrichstraße 112, Berlin-Mitte',
 'foot.imp':'Imprint','foot.priv':'Privacy','foot.demo':'Demo website',
 'footer.tagline':'Contemporary dining.<br>A place for special evenings.','footer.legal':'Legal','footer.rights':'All rights reserved.','footer.designed':'Created for unforgettable evenings.',
@@ -1069,6 +1091,7 @@ Object.keys(rules).forEach(id=>$('#'+id).addEventListener('input',e=>e.target.cl
 
 function showPanel(which){
   form.style.display=which==='form'?'':'none';
+  $('#successBox').classList.toggle('show',which==='success');
   $('#failBox').classList.toggle('show',which==='bad');
   if(which!=='form')$('#booking').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
@@ -1079,8 +1102,12 @@ form.addEventListener('submit',e=>{
   if(!chosen){$('#slotMsg').parentElement.classList.add('err');ok=false}
   if(!ok){const f=form.querySelector('.err');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});return}
   if($('#hp').value){return} // Ignore automated submissions.
-  $('#mailFallback').href='#contacts';
-  showPanel('bad');
+  // Demo only: validate locally, then discard all entered values.
+  form.reset();
+  chosen='';
+  renderSlots();
+  renderGuests();
+  showPanel('success');
 });
 $('#retry').onclick=()=>showPanel('form');
 
