@@ -1048,18 +1048,12 @@ function nice(d){return new Date(d+'T00:00').toLocaleDateString(LOC[lang],{weekd
 function data(){
   return{name:$('#name').value.trim(),phone:$('#phone').value.trim(),email:$('#email').value.trim(),date:dateEl.value,time:chosen,guests:guestsEl.value>10?'10+':guestsEl.value,note:$('#note').value.trim()};
 }
-function mailtoLink(d){
-  const dn=new Date(d.date+'T00:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const body=`Neue Tischreservierung\n\nName: ${d.name}\nTelefon: ${d.phone}\nE-Mail: ${d.email}\nDatum: ${dn}\nUhrzeit: ${d.time}\nPersonen: ${d.guests}\nWünsche: ${d.note||'—'}\nSprache: ${lang.toUpperCase()}`;
-  return `mailto:${CONFIG.bookingEmail}?subject=${encodeURIComponent('Tischreservierung – '+d.name+', '+d.date+' '+d.time)}&body=${encodeURIComponent(body)}`;
-}
-function setBusy(b){submitBtn.disabled=b;submitBtn.textContent=b?t('f.sending'):t('f.submit')}
 function showPanel(which){
   form.style.display=which==='form'?'':'none';
   $('#okBox').classList.toggle('show',which==='ok');$('#failBox').classList.toggle('show',which==='bad');
   if(which!=='form')$('#booking').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
-form.addEventListener('submit',async e=>{
+form.addEventListener('submit',e=>{
   e.preventDefault();formMsg.classList.remove('show');
   let ok=true;
   Object.keys(rules).forEach(id=>{const el=$('#'+id),good=rules[id](el.value);el.closest('.field').classList.toggle('err',!good);if(!good)ok=false});
