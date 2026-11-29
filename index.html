@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOIR Restaurant & Bar</title>
+<meta name="description" content="NOIR Restaurant & Bar — demonstrative restaurant website concept.">
+<meta name="theme-color" content="#070707">
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:site_name" content="NOIR Restaurant & Bar">
+<meta property="og:title" content="NOIR Restaurant & Bar">
+<meta property="og:description" content="Modern German cuisine · Berlin-Mitte">
+<meta property="og:image" content="assets/hero-1200.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070707'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23d4af37'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/hero-1600.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"NOIR Restaurant & Bar","servesCuisine":"German","priceRange":"€€€","telephone":"+49 30 1234 5678","email":"reservierung@noir-berlin.de","address":{"@type":"PostalAddress","streetAddress":"Friedrichstraße 112","postalCode":"10117","addressLocality":"Berlin","addressCountry":"DE"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"17:00","closes":"23:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"17:00","closes":"01:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"22:00"}],"acceptsReservations":"True"}
+</script>
+<style>
+:root{
+  --bg:#070707;--bg2:#0e0e0e;--card:#121212;--line:rgba(212,175,55,.24);
+  --gold:#d4af37;--gold2:#f1d98a;--gold-grad:linear-gradient(120deg,#b8962e 0%,#f1d98a 48%,#b8962e 100%);
+  --text:#ece8dd;--muted:#aca79b;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);--hdr:64px;
+  --fs-body:clamp(1rem,.96rem + .2vw,1.075rem);
+  --fs-h2:clamp(2.3rem,1.6rem + 3.4vw,4rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:400;font-size:var(--fs-body);line-height:1.7;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{padding:clamp(72px,10vw,120px) 0;position:relative}
+section:not(.hero):not(#menu){content-visibility:auto;contain-intrinsic-size:auto 800px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:.005em}
+h2{font-size:var(--fs-h2);margin:16px 0 22px;font-weight:400}
+h2 em,.gold-t{font-style:italic;color:var(--gold);background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.eyebrow{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:14px;font-weight:500}
+.eyebrow::before{content:"";width:38px;height:1px;background:var(--gold)}
+.lead{color:var(--muted);max-width:580px}
+.center{text-align:center}.center .lead{margin-inline:auto}.center .eyebrow::after{content:"";width:38px;height:1px;background:var(--gold)}
+.skip{position:fixed;left:12px;top:-60px;z-index:400;background:var(--gold);color:#000;padding:10px 18px;font-size:.85rem;transition:top .3s}
+.skip:focus{top:12px}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--gold);padding:0;font-size:.7rem}
+.orn::before,.orn::after{content:"";height:1px;width:min(160px,25vw);background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{background:linear-gradient(270deg,transparent,var(--gold))}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:15px 34px;border:1px solid var(--gold);color:var(--gold);font-size:.78rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;background:transparent;position:relative;overflow:hidden;transition:color .4s var(--ease),transform .3s;z-index:1;text-align:center}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1}
+.btn:hover{color:#000}.btn:hover::before{transform:translateY(0)}
+.btn:active{transform:scale(.98)}
+.btn.solid{background:var(--gold);color:#000}
+.btn.solid::before{background:var(--gold2)}
+.btn.small{min-height:40px;padding:9px 20px;font-size:.7rem}
+.btn[disabled]{opacity:.6;pointer-events:none}
+
+/* Header */
+#progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--gold-grad);transform:scaleX(0);transform-origin:left;z-index:200}
+header{position:fixed;inset:0 0 auto 0;z-index:100;padding:20px 0;transition:padding .4s;border-bottom:1px solid transparent}
+header::before{content:"";position:absolute;inset:0;background:rgba(7,7,7,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .4s;pointer-events:none}
+header.scrolled{padding:12px 0}
+header.scrolled::before{opacity:1}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative}
+.logo{font-family:var(--serif);font-size:1.85rem;letter-spacing:.32em;font-weight:500;position:relative;z-index:120}
+.logo span{color:var(--gold)}
+.menu{display:flex;gap:30px;list-style:none;align-items:center}
+.menu a{font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;position:relative;padding:8px 0;opacity:.88;transition:color .3s,opacity .3s}
+.menu a::after{content:"";position:absolute;left:0;bottom:2px;height:1px;width:0;background:var(--gold);transition:width .4s var(--ease)}
+.menu a:hover,.menu a.active{color:var(--gold);opacity:1}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.right{display:flex;align-items:center;gap:14px;position:relative;z-index:120}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{background:none;border:0;padding:6px 10px;min-width:38px;min-height:34px;font-size:.72rem;font-weight:500;letter-spacing:.12em;color:var(--muted);cursor:pointer;transition:.3s}
+.lang button:hover{color:var(--text)}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#000}
+.burger{display:none;width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:1px;background:var(--gold);transition:.35s var(--ease)}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:22px}.burger i:nth-child(3){top:28px}
+.burger.open i:nth-child(1){top:22px;transform:rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){top:22px;transform:rotate(-45deg)}
+
+/* Hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 0 100px;overflow:hidden;background:linear-gradient(135deg,#1c1608,#050505)}
+.hero-bg{position:absolute;inset:-6%;will-change:transform}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05);animation:zoom 22s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.32),rgba(0,0,0,.85) 82%),linear-gradient(to bottom,rgba(0,0,0,.55),transparent 30%,rgba(7,7,7,1) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero .eyebrow{margin-bottom:24px;animation:up 1.2s .2s var(--ease) both}
+.hero h1{font-size:clamp(3.6rem,13vw,9.8rem);letter-spacing:.16em;font-weight:400;padding-left:.16em;animation:up 1.3s .4s var(--ease) both}
+.hero h1 span{color:var(--gold);background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.8vw,2rem);color:var(--gold2);margin:12px 0 36px;animation:up 1.3s .6s var(--ease) both}
+.hero .cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:up 1.3s .8s var(--ease) both}
+.hero-info{margin-top:38px;display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;font-size:.82rem;letter-spacing:.08em;color:var(--text);opacity:.85;animation:up 1.3s 1s var(--ease) both}
+.hero-info span+span::before{content:"◆";color:var(--gold);font-size:.55rem;margin-right:26px;vertical-align:middle}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.scroll-ind{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.scroll-ind i{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Strip */
+.strip{background:var(--bg2);border-block:1px solid var(--line);padding:34px 0;position:relative;z-index:2}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.strip b{display:block;font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.6rem);color:var(--gold);font-weight:500;line-height:1.2}
+.strip span{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* Images */
+.ph{background:radial-gradient(ellipse at 72% 18%,rgba(212,175,55,.16),transparent 42%),linear-gradient(135deg,#282116,#0b0b0b);overflow:hidden;position:relative;display:block;border:0;padding:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.08) sepia(.08);transition:transform 1.2s var(--ease),filter .6s;z-index:0}
+.ph.fail img{display:none}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 70px rgba(0,0,0,.42);background:linear-gradient(180deg,transparent 48%,rgba(0,0,0,.3))}
+.ph.fail::after{content:attr(data-fallback);position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;color:rgba(241,217,138,.78);font-family:var(--serif);font-size:clamp(1.1rem,2vw,1.6rem);letter-spacing:.04em;background:radial-gradient(ellipse at center,rgba(212,175,55,.08),transparent 70%)}
+.rv-img{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease)}
+.rv-img.in{clip-path:inset(0)}
+.rv-img img{transform:scale(1.2);transition:transform 1.8s var(--ease)}
+.rv-img.in img{transform:scale(1)}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,90px);align-items:center}
+.about-imgs{position:relative;padding-bottom:70px}
+.about-imgs .a1{width:78%;aspect-ratio:4/5}
+.about-imgs .a2{position:absolute;right:0;bottom:0;width:50%;aspect-ratio:1;border:10px solid var(--bg)}
+.about-imgs::before{content:"";position:absolute;left:-18px;top:-18px;width:60%;height:60%;border:1px solid var(--gold);opacity:.5}
+.about-text p{margin-bottom:18px;color:var(--muted)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.feat div{border-top:1px solid var(--line);padding-top:14px;font-size:.9rem;color:var(--muted)}
+.feat b{display:block;font-family:var(--serif);font-size:1.4rem;color:var(--text);font-weight:500}
+.sign{font-family:var(--serif);font-style:italic;font-size:1.9rem;color:var(--gold);margin-top:26px}
+.sign small{display:block;font-family:var(--sans);font-style:normal;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+/* Menu */
+#menu{background:var(--bg2)}
+.tabs-wrap{position:sticky;top:var(--hdr);z-index:60;margin:36px -4vw 46px;padding:0 4vw;background:rgba(14,14,14,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-block:1px solid rgba(212,175,55,.12)}
+.tabs{display:flex;justify-content:center;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;scroll-snap-align:center;background:none;border:0;padding:16px 22px;min-height:52px;font-size:.78rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);cursor:pointer;position:relative;transition:color .3s;white-space:nowrap}
+.tab::after{content:"";position:absolute;left:22px;right:22px;bottom:6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .45s var(--ease)}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--gold)}.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.menu-panel{display:none}
+.menu-panel.show{display:block;animation:fade .6s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cat-title{display:none}
+.menu-feature{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-bottom:34px;background:var(--card)}
+.menu-feature .ph{min-height:320px}
+.menu-feature .txt{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.menu-feature h3{font-size:clamp(1.9rem,3vw,2.5rem);margin:8px 0 4px}
+.menu-feature p{color:var(--muted)}
+.menu-feature .price{font-family:var(--serif);font-size:2.1rem;color:var(--gold);margin-top:10px}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(40px,6vw,80px)}
+.grp-title{grid-column:1/-1;font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--gold);padding:26px 0 4px;display:flex;align-items:center;gap:16px}
+.grp-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.dish{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:16px;animation:dishIn .7s var(--ease) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes dishIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.dish .thumb{flex:none;width:84px;height:84px}
+.dish-body{flex:1;min-width:0}
+.dish-top{display:flex;align-items:baseline;gap:12px}
+.dish h4{font-size:clamp(1.35rem,1.2rem + .6vw,1.65rem);font-weight:600}
+.dish .dots{flex:1;border-bottom:1px dotted rgba(212,175,55,.4);transform:translateY(-5px);min-width:16px}
+.price{font-family:var(--serif);font-size:1.5rem;color:var(--gold);white-space:nowrap;font-weight:500}
+.dish p{color:var(--muted);font-size:.93rem;margin-top:2px;line-height:1.55}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:.74rem;color:var(--muted)}
+.bd{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 6px;border:1px solid var(--gold);color:var(--gold2);font-size:.66rem;font-weight:500;letter-spacing:.06em;border-radius:11px}
+.tag{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line);color:var(--gold2);padding:1px 9px}
+.tag.hit{background:rgba(212,175,55,.14)}
+.alg{letter-spacing:.14em;opacity:.8}
+.legend{margin-top:44px;padding:22px 26px;border:1px solid rgba(255,255,255,.1);font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:10px}
+.legend .row1{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.legend .row1 span{display:inline-flex;align-items:center;gap:8px}
+.tasting{margin-top:34px;display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:center;padding:clamp(24px,4vw,40px);border:1px solid var(--line);background:linear-gradient(120deg,rgba(212,175,55,.08),transparent 60%)}
+.tasting h3{font-size:clamp(1.8rem,3vw,2.4rem);margin:6px 0}
+.tasting p{color:var(--muted)}
+.tasting .price{font-size:2.2rem;text-align:right}
+.tasting .price small{display:block;font-family:var(--sans);font-size:.8rem;color:var(--muted)}
+.menu-foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-top:28px;color:var(--muted);font-size:.85rem}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px;margin-top:56px}
+.gallery .ph{cursor:zoom-in}
+.gallery .ph .gal-caption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:38px 18px 16px;text-align:left;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#f1d98a;background:linear-gradient(transparent,rgba(0,0,0,.78));opacity:.9;transition:opacity .35s,transform .35s}
+.gallery .ph:hover .gal-caption{opacity:1;transform:translateY(-3px)}
+.gallery .ph:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery .ph:nth-child(4){grid-row:span 2}
+.gallery .ph:nth-child(6){grid-column:span 2}
+.gallery .ph::after{content:"+";position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:3.4rem;color:var(--gold);background:rgba(0,0,0,.5);opacity:0;transition:opacity .5s}
+.gallery .ph:hover::after,.gallery .ph:focus-visible::after{opacity:1}
+.gallery .ph:hover img{transform:scale(1.07)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:300;display:none;align-items:center;justify-content:center;padding:30px;touch-action:pan-y}
+.lightbox.open{display:flex;animation:fadeIn .4s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.lightbox img{max-height:84vh;max-width:92vw;object-fit:contain;border:1px solid var(--line)}
+.lb-btn{position:absolute;background:rgba(0,0,0,.4);border:1px solid var(--line);color:var(--gold);width:52px;height:52px;font-size:1.6rem;cursor:pointer;transition:.3s;z-index:2}
+.lb-btn:hover{background:var(--gold);color:#000}
+.lb-close{top:20px;right:20px}.lb-prev{left:20px;top:50%;transform:translateY(-50%)}.lb-next{right:20px;top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:.8rem;letter-spacing:.3em;color:var(--muted)}
+
+/* Booking */
+#booking{background:linear-gradient(rgba(7,7,7,.9),rgba(7,7,7,.95)),var(--bgimg) center/cover fixed}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,70px);align-items:start}
+.hours{margin-top:34px;list-style:none;max-width:400px}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.95rem}
+.hours li span:last-child{color:var(--gold)}
+form.book,.panel-box{background:rgba(18,18,18,.88);border:1px solid var(--line);padding:clamp(24px,4vw,46px);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{margin-bottom:22px;position:relative}
+.field>label,.field .lbl{display:block;font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.25);padding:11px 0;outline:0;font-size:1rem;color:var(--text);transition:border-color .3s;border-radius:0;color-scheme:dark;min-height:46px}
+.field select option{background:#111}
+.field textarea{resize:vertical;min-height:76px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(236,232,221,.35)}
+.field.err input,.field.err select{border-color:#d0675a}
+.msg{display:none;color:#e8857a;font-size:.8rem;margin-top:4px}
+.field.err .msg{display:block}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.slots .hint{color:var(--muted);font-size:.9rem}
+.slot{min-width:72px;min-height:44px;padding:10px 14px;border:1px solid rgba(255,255,255,.22);background:none;cursor:pointer;font-size:.9rem;transition:.3s;color:var(--text)}
+.slot:hover{border-color:var(--gold)}
+.slot.on{background:var(--gold);color:#000;border-color:var(--gold)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+form.book .btn{width:100%;margin-top:6px}
+.form-msg{display:none;margin-top:14px;padding:12px 14px;border:1px solid #d0675a;color:#e8857a;font-size:.88rem}
+.form-msg.show{display:block}
+.result{display:none;text-align:center}
+.result.show{display:block;animation:fade .8s var(--ease)}
+.result .ok{width:74px;height:74px;border:1px solid var(--gold);border-radius:50%;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:2rem}
+.result.bad .ok{border-color:#d0675a;color:#e8857a}
+.result h3{font-size:2.3rem;margin-bottom:10px}
+.result p{color:var(--muted)}
+.result .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+
+/* Contacts */
+.contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(36px,5vw,60px);margin-top:56px}
+.cinfo .item{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.1);display:flex;gap:18px}
+.cinfo .ic{color:var(--gold);width:22px;flex:none;font-size:.9rem;padding-top:4px}
+.cinfo small{display:block;font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.cinfo a:hover{color:var(--gold)}
+.cinfo .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.map{border:1px solid var(--line);min-height:420px;position:relative;background:radial-gradient(circle at 50% 40%,#1b160a,#0b0b0b)}
+.map-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.map-ph p{color:var(--muted);font-size:.9rem}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) grayscale(.6) contrast(.9)}
+
+footer{border-top:1px solid var(--line);padding:46px 0;text-align:center;background:#040404;position:relative;z-index:2}
+footer .logo{font-size:1.5rem}
+footer p{color:var(--muted);font-size:.82rem;margin-top:12px}
+footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:18px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+footer .links a:hover{color:var(--gold)}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.left{transform:translateX(-46px)}.rv.right{transform:translateX(46px)}
+.rv.left.in,.rv.right.in{transform:none}
+.rv-title{clip-path:inset(-12% -5% 100% -5%);transform:translateY(22px);transition:clip-path 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv-title.in{clip-path:inset(-12% -5% -12% -5%);transform:none}
+
+.toplink{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border:1px solid var(--gold);background:rgba(7,7,7,.85);color:var(--gold);cursor:pointer;z-index:90;opacity:0;pointer-events:none;transition:.4s;font-size:1.1rem}
+.toplink.show{opacity:1;pointer-events:auto}
+.toplink:hover{background:var(--gold);color:#000}
+.bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:95;background:rgba(7,7,7,.96);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+.bar a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);color:var(--gold)}
+.bar a.main{background:var(--gold);color:#000;border-color:var(--gold);flex:1.4}
+
+/* Responsive */
+@media(max-width:1000px){
+  .nav .btn.small{display:none}
+  .menu{gap:22px}
+}
+@media(max-width:960px){
+  .about-grid,.book-grid,.contact-grid{grid-template-columns:1fr}
+  .about-imgs{max-width:560px}
+  .menu-feature{grid-template-columns:1fr}
+  .menu-feature .ph{min-height:260px}
+  .dishes{grid-template-columns:1fr}
+  .tabs{justify-content:flex-start}
+  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}
+  .gallery .ph:nth-child(n){grid-column:auto;grid-row:auto}
+  .gallery .ph:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .strip .wrap{grid-template-columns:repeat(2,1fr);gap:28px 10px}
+  #booking{background-attachment:scroll}
+  .tasting{grid-template-columns:1fr}.tasting .price{text-align:left}
+}
+@media(max-width:860px){
+  .burger{display:block}
+  .menu{position:fixed;inset:0;background:rgba(5,5,5,.985);flex-direction:column;justify-content:center;gap:26px;transform:translateX(100%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s .6s;z-index:110}
+  .menu.open{transform:none;visibility:visible;transition:transform .6s var(--ease)}
+  .menu a{font-size:1.05rem;letter-spacing:.28em}
+  .menu li{opacity:0;transform:translateY(16px);transition:.5s var(--ease)}
+  .menu.open li{opacity:1;transform:none}
+  .menu.open li:nth-child(1){transition-delay:.15s}.menu.open li:nth-child(2){transition-delay:.2s}.menu.open li:nth-child(3){transition-delay:.25s}.menu.open li:nth-child(4){transition-delay:.3s}.menu.open li:nth-child(5){transition-delay:.35s}.menu.open li:nth-child(6){transition-delay:.4s}
+  .bar{display:flex}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .toplink{bottom:calc(78px + env(safe-area-inset-bottom))}
+  .scroll-ind{display:none}
+}
+@media(max-width:560px){
+  .row{grid-template-columns:1fr;gap:0}
+  .feat{grid-template-columns:1fr}
+  .tab{padding:14px 16px;font-size:.72rem;letter-spacing:.18em}
+  .gallery{grid-auto-rows:150px;gap:8px}
+  .logo{font-size:1.55rem}
+  .lang button{padding:6px 8px;min-width:34px}
+  .btn{padding:14px 24px}
+  .dish .thumb{width:68px;height:68px}
+  .lb-prev,.lb-next{top:auto;bottom:18px;transform:none}
+  .lb-count{bottom:34px}
+  .hero-info span+span::before{display:none}
+  .hero-info{flex-direction:column;gap:4px}
+}
+@media(max-height:640px){.scroll-ind{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.rv-title,.rv-img{opacity:1;transform:none;clip-path:none}.rv-img img{transform:none}html{scroll-behavior:auto}}
+
+/* Print: menu only */
+@media print{
+  body.print-menu{background:#fff;color:#000;padding:0}
+  body.print-menu::before,body.print-menu header,body.print-menu footer,body.print-menu section:not(#menu),body.print-menu .strip,body.print-menu .bar,body.print-menu .toplink,body.print-menu .tabs-wrap,body.print-menu #progress,body.print-menu .orn,body.print-menu .menu-foot,body.print-menu .menu-feature .ph,body.print-menu .dish .thumb{display:none!important}
+  body.print-menu #menu{background:#fff;padding:0}
+  body.print-menu .menu-panel{display:block!important;animation:none;break-inside:avoid-page;margin-bottom:24px}
+  body.print-menu .cat-title{display:block;font-size:26pt;color:#000;border-bottom:1px solid #999;margin:18px 0 8px}
+  body.print-menu *{color:#000!important;background:transparent!important;-webkit-text-fill-color:#000!important;animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important;border-color:#bbb!important}
+  body.print-menu .dishes{grid-template-columns:1fr 1fr;gap:0 24px}
+  body.print-menu .menu-feature{display:block;border:0;margin:0}
+  body.print-menu .menu-feature .txt{padding:6px 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip"></a>
+<div id="progress"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#home" class="logo" aria-label="NOIR">N<span>O</span>IR</a>
+    <ul class="menu" id="menu-nav">
+      <li><a href="#home" class="active" data-i18n="nav.home"></a></li>
+      <li><a href="#about" data-i18n="nav.about"></a></li>
+      <li><a href="#menu" data-i18n="nav.menu"></a></li>
+      <li><a href="#gallery" data-i18n="nav.gallery"></a></li>
+      <li><a href="#booking" data-i18n="nav.booking"></a></li>
+      <li><a href="#contacts" data-i18n="nav.contacts"></a></li>
+    </ul>
+    <div class="right">
+      <div class="lang" role="group" data-i18n-aria="aria.lang">
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="#booking" class="btn small solid" data-i18n="nav.book"></a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu-nav" data-i18n-aria="aria.menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg">
+    <img src="assets/hero-1600.webp"
+         srcset="assets/hero-800.webp 800w, assets/hero-1200.webp 1200w, assets/hero-1600.webp 1600w, assets/hero-2000.webp 2000w"
+         sizes="100vw" alt="Stimmungsvoller Gastraum des NOIR Restaurant & Bar" fetchpriority="high" decoding="async">
+  </div>
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="hero.eyebrow"></div>
+    <h1>N<span>O</span>IR</h1>
+    <p class="sub" data-i18n="hero.sub"></p>
+    <div class="cta">
+      <a href="#booking" class="btn solid" data-i18n="hero.cta1"></a>
+      <a href="#menu" class="btn" data-i18n="hero.cta2"></a>
+    </div>
+    <div class="hero-info"><span>Friedrichstraße 112 · Berlin-Mitte</span><span data-i18n="hero.hours"></span></div>
+  </div>
+  <div class="scroll-ind"><span>Scroll</span><i></i></div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="rv"><b data-count="2019">0</b><span data-i18n="stat.1"></span></div>
+    <div class="rv" style="--d:.1s"><b data-count="48">0</b><span data-i18n="stat.2"></span></div>
+    <div class="rv" style="--d:.2s"><b data-count="320">0</b><span data-i18n="stat.3"></span></div>
+    <div class="rv" style="--d:.3s"><b>★ 4.9</b><span data-i18n="stat.4"></span></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow" data-i18n="menu.eyebrow"></span>
+      <h2 data-i18n-html="menu.h2"></h2>
+      <p class="lead" data-i18n="menu.lead"></p>
+    </div>
+    <div class="tabs-wrap"><div class="tabs" id="tabs" role="tablist"></div></div>
+    <div id="panels"></div>
+
+    <div class="tasting rv">
+      <div>
+        <span class="eyebrow" data-i18n="tasting.eyebrow"></span>
+        <h3 data-i18n="tasting.title"></h3>
+        <p data-i18n="tasting.desc"></p>
+      </div>
+      <div class="price">€ 89<small data-i18n="tasting.wine"></small></div>
+    </div>
+
+    <div class="legend">
+      <div class="row1">
+        <span><i class="bd">V</i><span data-i18n="leg.v"></span></span>
+        <span><i class="bd">VG</i><span data-i18n="leg.vg"></span></span>
+        <span><i class="bd">GF</i><span data-i18n="leg.gf"></span></span>
+      </div>
+      <div data-i18n="leg.all"></div>
+      <div data-i18n="menu.note"></div>
+    </div>
+    <div class="menu-foot">
+      <span></span>
+      <button class="btn small" type="button" id="printMenu" data-i18n="menu.print"></button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow" data-i18n="gal.eyebrow"></span>
+      <h2 class="rv-title" data-i18n-html="gal.h2"></h2>
+      <p class="lead" data-i18n="gal.lead"></p>
+    </div>
+    <div class="gallery" id="gal"></div>
+  </div>
+</section>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="lb-btn lb-close" type="button" data-i18n-aria="aria.close">×</button>
+  <button class="lb-btn lb-prev" type="button" data-i18n-aria="aria.prev">‹</button>
+  <img id="lbImg" alt="" decoding="async">
+  <button class="lb-btn lb-next" type="button" data-i18n-aria="aria.next">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<!-- BOOKING -->
+<section id="booking" style="--bgimg:url('assets/table-setting-1200.webp')">
+  <div class="wrap book-grid">
+    <div class="rv left">
+      <span class="eyebrow" data-i18n="book.eyebrow"></span>
+      <h2 class="rv-title" data-i18n-html="book.h2"></h2>
+      <p class="lead" data-i18n="book.lead"></p>
+      <ul class="hours">
+        <li><span data-i18n="hrs.1"></span><span>17:00 — 23:30</span></li>
+        <li><span data-i18n="hrs.2"></span><span>17:00 — 01:00</span></li>
+        <li><span data-i18n="hrs.3"></span><span>12:00 — 22:00</span></li>
+        <li><span data-i18n="hrs.4"></span><span>— 02:00</span></li>
+      </ul>
+    </div>
+    <div class="rv right">
+      <form class="book" id="bookForm" novalidate>
+        <div class="row">
+          <div class="field"><label for="name" data-i18n="f.name"></label><input id="name" name="name" type="text" data-i18n-ph="ph.name" autocomplete="name" maxlength="80" required><div class="msg" data-i18n="e.name"></div></div>
+          <div class="field"><label for="phone" data-i18n="f.phone"></label><input id="phone" name="phone" type="tel" inputmode="tel" placeholder="+49 …" autocomplete="tel" maxlength="30" required><div class="msg" data-i18n="e.phone"></div></div>
+        </div>
+        <div class="field"><label for="email" data-i18n="f.email"></label><input id="email" name="email" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required><div class="msg" data-i18n="e.email"></div></div>
+        <div class="row">
+          <div class="field"><label for="date" data-i18n="f.date"></label><input id="date" name="date" type="date" required><div class="msg" data-i18n="e.date"></div></div>
+          <div class="field"><label for="guests" data-i18n="f.guests"></label><select id="guests" name="guests"></select></div>
+        </div>
+        <div class="field"><span class="lbl" id="timeLbl" data-i18n="f.time"></span>
+          <div class="slots" id="slots" role="group" aria-labelledby="timeLbl"></div>
+          <div class="msg" id="slotMsg" data-i18n="e.time"></div>
+        </div>
+        <div class="field"><label for="note" data-i18n="f.note"></label><textarea id="note" name="note" data-i18n-ph="ph.note" maxlength="500"></textarea></div>
+        <input class="hp" type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn solid" type="submit" id="submitBtn" data-i18n="f.submit"></button>
+        <div class="form-msg" id="formMsg" role="alert"></div>
+      </form>
+
+      <div class="panel-box result" id="okBox" role="status">
+        <div class="ok">✓</div>
+        <h3 data-i18n="ok.title"></h3>
+        <p id="okText"></p>
+        <div class="acts"><button class="btn" type="button" id="again" data-i18n="ok.again"></button></div>
+      </div>
+      <div class="panel-box result bad" id="failBox" role="alert">
+        <div class="ok">!</div>
+        <h3 data-i18n="err.title"></h3>
+        <p data-i18n="err.text"></p>
+        <div class="acts">
+          <a class="btn solid" id="mailFallback" href="#" data-i18n="err.mail"></a>
+          <button class="btn" type="button" id="retry" data-i18n="err.retry"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="eyebrow" data-i18n="con.eyebrow"></span>
+      <h2 class="rv-title" data-i18n-html="con.h2"></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="cinfo rv left">
+        <div class="item"><span class="ic">◆</span><div><small data-i18n="con.addr"></small>Friedrichstraße 112<br>10117 Berlin-Mitte, Deutschland</div></div>
+        <div class="item"><span class="ic">◆</span><div><small data-i18n="con.phone"></small><a href="tel:+493012345678">+49 30 1234 5678</a></div></div>
+        <div class="item"><span class="ic">◆</span><div><small data-i18n="con.email"></small><a href="mailto:reservierung@noir-berlin.de">reservierung@noir-berlin.de</a></div></div>
+        <div class="item"><span class="ic">◆</span><div><small data-i18n="con.hours"></small><span data-i18n-html="con.hourstext"></span></div></div>
+        <div class="btns">
+          <a class="btn small" id="routeG" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Friedrichstra%C3%9Fe+112%2C+10117+Berlin">Google Maps</a>
+          <a class="btn small" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=Friedrichstra%C3%9Fe+112%2C+10117+Berlin">Apple Maps</a>
+        </div>
+      </div>
+      <div class="map rv right" id="map">
+        <div class="map-ph">
+          <p data-i18n="con.mapnote"></p>
+          <button class="btn" type="button" id="showMap" data-i18n="con.showmap"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-imgs rv left">
+      <div class="ph a1 rv-img" data-fallback="Restaurant interior"><img loading="lazy" decoding="async" width="1000" height="1250" data-photo="1517248135467-4c7edcad34c4" data-w="600,900,1200" sizes="(max-width:960px) 72vw, 460px" alt=""></div>
+      <div class="ph a2 rv-img" data-fallback="Signature cuisine" style="transition-delay:.25s"><img loading="lazy" decoding="async" width="800" height="800" data-photo="1414235077428-338989a2e8c0" data-w="400,640,900" sizes="(max-width:960px) 46vw, 300px" alt=""></div>
+    </div>
+    <div class="about-text rv right">
+      <span class="eyebrow" data-i18n="about.eyebrow"></span>
+      <h2 class="rv-title" data-i18n-html="about.h2"></h2>
+      <p data-i18n="about.p1"></p>
+      <p data-i18n="about.p2"></p>
+      <div class="feat">
+        <div><b data-i18n="about.f1t"></b><span data-i18n="about.f1d"></span></div>
+        <div><b data-i18n="about.f2t"></b><span data-i18n="about.f2d"></span></div>
+        <div><b data-i18n="about.f3t"></b><span data-i18n="about.f3d"></span></div>
+      </div>
+      <div class="sign">Marcus Vogel<small data-i18n="about.role"></small></div>
+    </div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true">◆</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">N<span>O</span>IR</div>
+    <div class="links"><a href="#about" data-i18n="nav.about"></a><a href="#menu" data-i18n="nav.menu"></a><a href="#booking" data-i18n="nav.booking"></a><span data-i18n="foot.imp"></span><span data-i18n="foot.priv"></span></div>
+    <p>© <span id="yr"></span> NOIR Restaurant &amp; Bar · <span data-i18n="foot.demo"></span></p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Quick actions">
+  <a href="tel:+493012345678" data-i18n="bar.call"></a>
+  <a href="#booking" class="main" data-i18n="bar.book"></a>
+  <a id="routeBar" href="https://www.google.com/maps/dir/?api=1&destination=Friedrichstra%C3%9Fe+112%2C+10117+Berlin" target="_blank" rel="noopener" data-i18n="bar.route"></a>
+</nav>
+<button class="toplink" id="top" type="button" data-i18n-aria="aria.top">↑</button>
+<noscript><p style="padding:20px;text-align:center;color:#d4af37">NOIR Restaurant &amp; Bar · Friedrichstraße 112, 10117 Berlin · +49 30 1234 5678</p></noscript>
+
+<script>
+(function(){
+'use strict';
+/* ================= CONFIG ================= */
+const CONFIG={
+  bookingEmail:'', // Configure a real client-owned inbox before enabling online delivery.
+  endpoint:'https://formsubmit.co/ajax/',          // сервис пересылки форм на e-mail (без сервера)
+  cooldownSec:30,
+  imgQuality:72
+};
+/* ========================================== */
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=(ru,de,en)=>({ru,de,en});
+const LOC={ru:'ru-RU',de:'de-DE',en:'en-GB'};
+
+/* ---------- i18n dictionary ---------- */
+const I18N={
+ru:{
+'skip':'Перейти к содержимому',
+'nav.home':'Главная','nav.about':'О ресторане','nav.menu':'Меню','nav.gallery':'Галерея','nav.booking':'Бронь','nav.contacts':'Контакты','nav.book':'Забронировать',
+'hero.eyebrow':'Restaurant & Bar · Berlin','hero.sub':'Немецкая кухня в тёмном свете свечей','hero.cta1':'Забронировать стол','hero.cta2':'Смотреть меню','hero.hours':'Пн–Сб с 17:00 · Вс с 12:00',
+'stat.1':'Год основания','stat.2':'Авторских блюд','stat.3':'Позиций в винной карте','stat.4':'Рейтинг гостей',
+'about.eyebrow':'О ресторане','about.h2':'Традиции Германии <em>в новом прочтении</em>',
+'about.p1':'NOIR — тихое место в сердце Берлина, где классическая немецкая кухня встречает современную технику и тонкий вкус. Мы работаем с фермерами Баварии, Шварцвальда и Северного моря и готовим только из сезонных продуктов.',
+'about.p2':'Приглушённый свет, тёмное дерево, живой огонь открытой кухни и бар с авторскими коктейлями на основе немецких шнапсов и бальзамов создают атмосферу, в которую хочется возвращаться.',
+'about.f1t':'Сезонное','about.f1d':'меню обновляется каждые 6 недель','about.f2t':'Сомелье','about.f2d':'лучшие вина Мозеля и Пфальца','about.f3t':'Приватный зал','about.f3d':'до 16 гостей','about.role':'Шеф-повар и основатель',
+'menu.eyebrow':'Меню','menu.h2':'Вкус, который <em>запоминается</em>','menu.lead':'Сезонные продукты, огонь и точность. Демонстрационное меню NOIR.',
+'menu.starters':'Закуски','menu.mains':'Основные блюда','menu.desserts':'Десерты','menu.bar':'Бар','menu.pick':'Выбор шефа',
+'menu.note':'Цены указаны в евро и включают НДС. Об аллергенах и особых пожеланиях сообщите официанту.','menu.print':'Печать / PDF меню',
+'tag.season':'Сезон','tag.classic':'Классика','tag.hit':'★ Хит',
+'tasting.eyebrow':'Дегустационный сет','tasting.title':'Noir Degustation — 5 перемен','tasting.desc':'Выбор шефа из сезонных продуктов. Для всего стола, по предварительному заказу.','tasting.wine':'+ € 55 винное сопровождение',
+'leg.v':'вегетарианское','leg.vg':'веганское','leg.gf':'без глютена','leg.all':'Аллергены: A — глютен · C — яйца · D — рыба · G — молоко · H — орехи · L — сельдерей · M — горчица · O — сульфиты',
+'gal.eyebrow':'Галерея','gal.h2':'Атмосфера <em>NOIR</em>','gal.lead':'Свет, текстуры и вкус — мгновения вечера у нас.',
+'book.eyebrow':'Бронирование','book.h2':'Ваш стол <em>ждёт</em>','book.lead':'Выберите дату, время и количество гостей. Это демонстрационная форма: онлайн-бронирование пока не подключено.',
+'hrs.1':'Пн — Чт','hrs.2':'Пт — Сб','hrs.3':'Воскресенье','hrs.4':'Бар',
+'f.name':'Имя','f.phone':'Телефон','f.email':'E-mail','f.date':'Дата','f.guests':'Гостей','f.time':'Время','f.note':'Пожелания','ph.name':'Ваше имя','ph.note':'Повод, аллергии, детское кресло…',
+'e.name':'Укажите имя','e.phone':'Введите корректный телефон','e.email':'Введите корректный e-mail','e.date':'Выберите дату','e.time':'Выберите время',
+'f.submit':'Отправить заявку','f.sending':'Отправляем…','f.pickdate':'Сначала выберите дату','f.noslots':'Нет доступных демонстрационных времён. Для реальной брони свяжитесь с рестораном.','f.more10':'Больше 10 — компания',
+'ok.title':'Спасибо!','ok.text':'{name}, ваша заявка на {date} в {time} для {guests} гостей отправлена.','ok.again':'Новая бронь',
+'err.title':'Не удалось отправить','err.text':'Это демонстрационный сайт: форма ещё не подключена к почте ресторана. Для настоящих бронирований сначала настройте адрес получателя и серверную отправку.','err.mail':'Отправить из почты','err.retry':'Попробовать снова','err.wait':'Подождите немного перед повторной отправкой.',
+'ar.text':'Здравствуйте, {name}! Мы получили вашу заявку: {date}, {time}, гостей: {guests}. Подтвердим её в течение часа. NOIR Restaurant & Bar, Friedrichstraße 112, Berlin.',
+'con.eyebrow':'Контакты','con.h2':'Как нас <em>найти</em>','con.addr':'Адрес','con.phone':'Телефон','con.email':'E-mail','con.hours':'Часы работы','con.hourstext':'Пн–Чт 17:00–23:30 · Пт–Сб до 01:00<br>Вс 12:00–22:00','con.showmap':'Показать карту','con.mapnote':'Friedrichstraße 112, Berlin-Mitte',
+'foot.imp':'Impressum','foot.priv':'Datenschutz','foot.demo':'Демонстрационный сайт',
+'bar.call':'Позвонить','bar.book':'Бронь','bar.route':'Маршрут',
+'aria.menu':'Меню','aria.close':'Закрыть','aria.prev':'Назад','aria.next':'Вперёд','aria.top':'Наверх','aria.lang':'Язык',
+'meta.title':'NOIR Restaurant & Bar — немецкая кухня премиум-класса, Берлин','meta.desc':'NOIR Restaurant & Bar — современная немецкая кухня, авторские коктейли и вечера при свечах в центре Берлина. Бронирование онлайн.'
+},
+de:{
+'skip':'Zum Inhalt springen',
+'nav.home':'Start','nav.about':'Über uns','nav.menu':'Speisekarte','nav.gallery':'Galerie','nav.booking':'Reservierung','nav.contacts':'Kontakt','nav.book':'Tisch reservieren',
+'hero.eyebrow':'Restaurant & Bar · Berlin','hero.sub':'Deutsche Küche im Schein der Kerzen','hero.cta1':'Tisch reservieren','hero.cta2':'Speisekarte ansehen','hero.hours':'Mo–Sa ab 17:00 · So ab 12:00',
+'stat.1':'Gegründet','stat.2':'Signature-Gerichte','stat.3':'Weine auf der Karte','stat.4':'Gästebewertung',
+'about.eyebrow':'Über uns','about.h2':'Deutsche Tradition <em>neu interpretiert</em>',
+'about.p1':'NOIR ist ein ruhiger Ort im Herzen Berlins, an dem klassische deutsche Küche auf moderne Technik und feinen Geschmack trifft. Wir arbeiten mit Landwirten aus Bayern, dem Schwarzwald und von der Nordsee und kochen ausschließlich saisonal.',
+'about.p2':'Gedimmtes Licht, dunkles Holz, das Feuer der offenen Küche und eine Bar mit eigenen Cocktails auf Basis deutscher Schnäpse und Kräuterliköre schaffen eine Atmosphäre, in die man gerne zurückkehrt.',
+'about.f1t':'Saisonal','about.f1d':'Karte wechselt alle 6 Wochen','about.f2t':'Sommelier','about.f2d':'beste Weine von Mosel und Pfalz','about.f3t':'Separee','about.f3d':'bis zu 16 Gäste','about.role':'Küchenchef & Gründer',
+'menu.eyebrow':'Speisekarte','menu.h2':'Geschmack, der <em>bleibt</em>','menu.lead':'Saisonale Produkte, Feuer und Präzision. Beispielkarte von NOIR.',
+'menu.starters':'Vorspeisen','menu.mains':'Hauptgerichte','menu.desserts':'Desserts','menu.bar':'Bar','menu.pick':'Empfehlung des Chefs',
+'menu.note':'Alle Preise in Euro inkl. MwSt. Bitte informieren Sie uns über Allergien und besondere Wünsche.','menu.print':'Karte drucken / PDF',
+'tag.season':'Saison','tag.classic':'Klassiker','tag.hit':'★ Hit',
+'tasting.eyebrow':'Degustationsmenü','tasting.title':'Noir Degustation — 5 Gänge','tasting.desc':'Die Auswahl des Küchenchefs aus saisonalen Produkten. Für den ganzen Tisch, auf Vorbestellung.','tasting.wine':'+ € 55 Weinbegleitung',
+'leg.v':'vegetarisch','leg.vg':'vegan','leg.gf':'glutenfrei','leg.all':'Allergene: A — Gluten · C — Eier · D — Fisch · G — Milch · H — Nüsse · L — Sellerie · M — Senf · O — Sulfite',
+'gal.eyebrow':'Galerie','gal.h2':'Atmosphäre <em>NOIR</em>','gal.lead':'Licht, Texturen und Geschmack — Momente eines Abends bei uns.',
+'book.eyebrow':'Reservierung','book.h2':'Ihr Tisch <em>wartet</em>','book.lead':'Wählen Sie Datum, Uhrzeit und Personenzahl. Dies ist ein Demoformular; die Online-Reservierung ist noch nicht verbunden.',
+'hrs.1':'Mo — Do','hrs.2':'Fr — Sa','hrs.3':'Sonntag','hrs.4':'Bar',
+'f.name':'Name','f.phone':'Telefon','f.email':'E-Mail','f.date':'Datum','f.guests':'Personen','f.time':'Uhrzeit','f.note':'Wünsche','ph.name':'Ihr Name','ph.note':'Anlass, Allergien, Kinderstuhl …',
+'e.name':'Bitte Namen angeben','e.phone':'Bitte gültige Telefonnummer eingeben','e.email':'Bitte gültige E-Mail eingeben','e.date':'Bitte Datum wählen','e.time':'Bitte Uhrzeit wählen',
+'f.submit':'Anfrage senden','f.sending':'Wird gesendet …','f.pickdate':'Bitte zuerst ein Datum wählen','f.noslots':'Keine Demo-Zeiten verfügbar. Für eine echte Reservierung kontaktieren Sie bitte das Restaurant.','f.more10':'Mehr als 10 — Gesellschaft',
+'ok.title':'Vielen Dank!','ok.text':'{name}, Ihre Anfrage für den {date} um {time} Uhr für {guests} Personen wurde gesendet.','ok.again':'Neue Reservierung',
+'err.title':'Senden fehlgeschlagen','err.text':'Dies ist eine Demo-Website: Das Formular ist noch nicht mit dem Restaurant verbunden. Vor echten Reservierungen müssen Empfängeradresse und serverseitiger Versand eingerichtet werden.','err.mail':'Per E-Mail-Programm senden','err.retry':'Erneut versuchen','err.wait':'Bitte warten Sie kurz, bevor Sie erneut senden.',
+'ar.text':'Guten Tag {name}, wir haben Ihre Reservierungsanfrage erhalten: {date}, {time} Uhr, {guests} Personen. Wir bestätigen sie innerhalb einer Stunde. NOIR Restaurant & Bar, Friedrichstraße 112, Berlin.',
+'con.eyebrow':'Kontakt','con.h2':'So <em>finden Sie uns</em>','con.addr':'Adresse','con.phone':'Telefon','con.email':'E-Mail','con.hours':'Öffnungszeiten','con.hourstext':'Mo–Do 17:00–23:30 · Fr–Sa bis 01:00<br>So 12:00–22:00','con.showmap':'Karte anzeigen','con.mapnote':'Friedrichstraße 112, Berlin-Mitte',
+'foot.imp':'Impressum','foot.priv':'Datenschutz','foot.demo':'Demo-Website',
+'bar.call':'Anrufen','bar.book':'Reservieren','bar.route':'Route',
+'aria.menu':'Menü','aria.close':'Schließen','aria.prev':'Zurück','aria.next':'Weiter','aria.top':'Nach oben','aria.lang':'Sprache',
+'meta.title':'NOIR Restaurant & Bar — Gehobene deutsche Küche in Berlin','meta.desc':'NOIR Restaurant & Bar — moderne deutsche Küche, eigene Cocktails und Abende im Kerzenschein in Berlin-Mitte. Online reservieren.'
+},
+en:{
+'skip':'Skip to content',
+'nav.home':'Home','nav.about':'About','nav.menu':'Menu','nav.gallery':'Gallery','nav.booking':'Booking','nav.contacts':'Contact','nav.book':'Book a table',
+'hero.eyebrow':'Restaurant & Bar · Berlin','hero.sub':'German cuisine by candlelight','hero.cta1':'Book a table','hero.cta2':'View the menu','hero.hours':'Mon–Sat from 5 pm · Sun from 12 pm',
+'stat.1':'Established','stat.2':'Signature dishes','stat.3':'Wines on the list','stat.4':'Guest rating',
+'about.eyebrow':'About','about.h2':'German tradition, <em>reimagined</em>',
+'about.p1':'NOIR is a quiet place in the heart of Berlin where classic German cooking meets modern technique and refined taste. We work with farmers from Bavaria, the Black Forest and the North Sea, and cook only with seasonal produce.',
+'about.p2':'Dim light, dark wood, the fire of an open kitchen and a bar serving signature cocktails built on German schnapps and herbal liqueurs create an atmosphere you will want to return to.',
+'about.f1t':'Seasonal','about.f1d':'menu changes every 6 weeks','about.f2t':'Sommelier','about.f2d':'the best of Mosel and Pfalz','about.f3t':'Private room','about.f3d':'up to 16 guests','about.role':'Executive chef & founder',
+'menu.eyebrow':'Menu','menu.h2':'Flavours you <em>remember</em>','menu.lead':'Seasonal produce, fire and precision. NOIR sample menu.',
+'menu.starters':'Starters','menu.mains':'Main courses','menu.desserts':'Desserts','menu.bar':'Bar','menu.pick':'Chef’s pick',
+'menu.note':'Prices in euros, VAT included. Please tell your server about allergies or special requests.','menu.print':'Print / save menu as PDF',
+'tag.season':'Seasonal','tag.classic':'Classic','tag.hit':'★ Favourite',
+'tasting.eyebrow':'Tasting menu','tasting.title':'Noir Degustation — 5 courses','tasting.desc':'The chef’s selection of seasonal produce. For the whole table, by advance order.','tasting.wine':'+ € 55 wine pairing',
+'leg.v':'vegetarian','leg.vg':'vegan','leg.gf':'gluten-free','leg.all':'Allergens: A — gluten · C — eggs · D — fish · G — milk · H — nuts · L — celery · M — mustard · O — sulphites',
+'gal.eyebrow':'Gallery','gal.h2':'The <em>NOIR</em> mood','gal.lead':'Light, textures and flavour — moments of an evening with us.',
+'book.eyebrow':'Reservations','book.h2':'Your table <em>awaits</em>','book.lead':'Choose a date, time and party size. This is a demo form; online reservations are not connected yet.',
+'hrs.1':'Mon — Thu','hrs.2':'Fri — Sat','hrs.3':'Sunday','hrs.4':'Bar',
+'f.name':'Name','f.phone':'Phone','f.email':'E-mail','f.date':'Date','f.guests':'Guests','f.time':'Time','f.note':'Requests','ph.name':'Your name','ph.note':'Occasion, allergies, high chair …',
+'e.name':'Please enter your name','e.phone':'Please enter a valid phone number','e.email':'Please enter a valid e-mail','e.date':'Please choose a date','e.time':'Please choose a time',
+'f.submit':'Send request','f.sending':'Sending …','f.pickdate':'Please choose a date first','f.noslots':'No demo time slots are available. Contact the restaurant for a real reservation.','f.more10':'More than 10 — group',
+'ok.title':'Thank you!','ok.text':'{name}, your request for {date} at {time} for {guests} guests has been sent.','ok.again':'New booking',
+'err.title':'Could not send','err.text':'This is a demo website: the form is not connected to the restaurant yet. Configure a real recipient and secure server-side delivery before accepting bookings.','err.mail':'Send from mail app','err.retry':'Try again','err.wait':'Please wait a moment before sending again.',
+'ar.text':'Hello {name}, we have received your booking request: {date}, {time}, {guests} guests. We will confirm it within an hour. NOIR Restaurant & Bar, Friedrichstraße 112, Berlin.',
+'con.eyebrow':'Contact','con.h2':'How to <em>find us</em>','con.addr':'Address','con.phone':'Phone','con.email':'E-mail','con.hours':'Opening hours','con.hourstext':'Mon–Thu 5–11:30 pm · Fri–Sat until 1 am<br>Sun 12–10 pm','con.showmap':'Show map','con.mapnote':'Friedrichstraße 112, Berlin-Mitte',
+'foot.imp':'Imprint','foot.priv':'Privacy','foot.demo':'Demo website',
+'bar.call':'Call','bar.book':'Book','bar.route':'Route',
+'aria.menu':'Menu','aria.close':'Close','aria.prev':'Previous','aria.next':'Next','aria.top':'Back to top','aria.lang':'Language',
+'meta.title':'NOIR Restaurant & Bar — Fine German Dining in Berlin','meta.desc':'NOIR Restaurant & Bar — modern German cuisine, signature cocktails and candlelit evenings in Berlin-Mitte. Book online.'
+}};
+
+/* ---------- Menu data (demo) ---------- */
+/* v: 'v' | 'vg' | '' ; gf: gluten-free ; a: allergens ; tag: season|classic|hit ; img: optional Unsplash photo id */
+const MENU=[
+ {id:'starters',feature:{n:T('Тартар из говядины «Noir»','Rindertatar „Noir“','Beef Tartare “Noir”'),d:T('Говядина Charolais, чёрный трюфель, желток конфи, хрен, ржаные чипсы','Charolais-Rind, schwarzer Trüffel, Eigelb-Confit, Meerrettich, Roggenchips','Charolais beef, black truffle, egg yolk confit, horseradish, rye crisps'),p:'24',img:'1544025162-d76694265947'},
+  groups:[
+   {g:T('Холодные','Kalt','Cold'),items:[
+    {n:T('Копчёный угорь','Geräucherter Aal','Smoked Eel'),d:T('Сливочный хрен, яблоко, укроп, чёрный хлеб','Sahnemeerrettich, Apfel, Dill, Schwarzbrot','Creamy horseradish, apple, dill, black bread'),p:'21',a:'A D G'},
+    {n:T('Паштет из гусиной печени','Gänseleberparfait','Goose Liver Parfait'),d:T('Бриошь, соус из сливы и портвейна','Brioche, Pflaumen-Portwein-Sauce','Brioche, plum & port sauce'),p:'18',a:'A C G'},
+    {n:T('Брецель «Noir»','Brezel „Noir“','Pretzel “Noir”'),d:T('Тёплый брецель, масло с морской солью и травами','Warme Brezel, Kräuterbutter mit Meersalz','Warm pretzel, herb butter with sea salt'),p:'9',v:'v',a:'A G'}]},
+   {g:T('Горячие','Warm','Warm'),items:[
+    {n:T('Белая спаржа','Weißer Spargel','White Asparagus'),d:T('Голландский соус, молодой картофель, шварцвальдская ветчина','Sauce Hollandaise, junge Kartoffeln, Schwarzwälder Schinken','Hollandaise, new potatoes, Black Forest ham'),p:'19',gf:1,a:'C G',tag:['season']},
+    {n:T('Суп из печёного сельдерея','Suppe von gebackenem Sellerie','Roasted Celeriac Soup'),d:T('Ореховое масло, жареный фундук','Haselnussbutter, geröstete Haselnüsse','Hazelnut butter, roasted hazelnuts'),p:'14',v:'v',gf:1,a:'G H L'}]}
+  ]},
+ {id:'mains',feature:{n:T('Рибай из Шварцвальда, 35 дней','Schwarzwälder Rib-Eye, 35 Tage gereift','Black Forest Rib-Eye, 35-day dry-aged'),d:T('Сухая выдержка, соус из красного вина, мозговая кость, пюре из пастернака','Trocken gereift, Rotweinjus, Knochenmark, Pastinakenpüree','Dry-aged, red wine jus, bone marrow, parsnip purée'),p:'48',img:'1600891964092-4316c288032e'},
+  groups:[
+   {g:T('Мясо и птица','Fleisch & Geflügel','Meat & Poultry'),items:[
+    {n:T('Шницель по-венски','Wiener Schnitzel','Wiener Schnitzel'),d:T('Телятина, лимон, картофельный салат с огурцом','Kalb, Zitrone, Kartoffel-Gurkensalat','Veal, lemon, potato & cucumber salad'),p:'32',a:'A C G M',tag:['classic','hit']},
+    {n:T('Свиная рулька','Schweinshaxe','Pork Knuckle'),d:T('Томление 12 часов, тёмное пиво, квашеная капуста','12 Stunden geschmort, Dunkelbier, Sauerkraut','12-hour braise, dark beer, sauerkraut'),p:'29',a:'A L O'},
+    {n:T('Утиная грудка','Entenbrust','Duck Breast'),d:T('Краснокочанная капуста с яблоком, картофельные кнёдели','Apfelrotkohl, Kartoffelklöße','Apple red cabbage, potato dumplings'),p:'36',a:'A C G'},
+    {n:T('Кёнигсбергские клопсы','Königsberger Klopse','Königsberger Meatballs'),d:T('Каперсы, анчоусы, свёкла, пюре','Kapern, Sardellen, Rote Bete, Kartoffelpüree','Capers, anchovies, beetroot, mash'),p:'26',a:'A C D G'}]},
+   {g:T('Рыба и овощи','Fisch & Gemüse','Fish & Vegetables'),items:[
+    {n:T('Лосось с Северного моря','Nordsee-Lachs','North Sea Salmon'),d:T('Горчичный соус, укроп, картофель Bamberger','Senfsauce, Dill, Bamberger Hörnchen','Mustard sauce, dill, Bamberger potatoes'),p:'34',gf:1,a:'D G M',tag:['hit'],img:'1467003909585-2f8a72700288'},
+    {n:T('Шпецле с лесными грибами','Pilz-Spätzle','Wild Mushroom Spätzle'),d:T('Трюфельный соус, грюйер','Trüffelsauce, Gruyère','Truffle sauce, Gruyère'),p:'24',v:'v',a:'A C G'}]}
+  ]},
+ {id:'desserts',feature:{n:T('Шварцвальдский вишнёвый торт','Schwarzwälder Kirschtorte','Black Forest Cake'),d:T('Шоколад Valrhona, вишня, кирш, лёгкий крем','Valrhona-Schokolade, Kirschen, Kirsch, leichte Sahne','Valrhona chocolate, cherries, kirsch, light cream'),p:'14',img:'1578985545062-69928b1d9587'},
+  groups:[{g:null,items:[
+    {n:T('Кайзершмаррн','Kaiserschmarrn','Kaiserschmarrn'),d:T('Рваный блин, ромовый изюм, сливовый компот','Zerrissener Pfannkuchen, Rumrosinen, Zwetschgenkompott','Shredded pancake, rum raisins, plum compote'),p:'13',v:'v',a:'A C G',tag:['classic','hit'],img:'1551024601-bec78aea704b'},
+    {n:T('Яблочный штрудель','Apfelstrudel','Apple Strudel'),d:T('Ванильный соус, мороженое с корицей','Vanillesauce, Zimteis','Vanilla sauce, cinnamon ice cream'),p:'12',v:'v',a:'A C G',tag:['classic']},
+    {n:T('Красная ягодная каша','Rote Grütze','Red Berry Grütze'),d:T('Ягоды, ваниль, сливки','Beeren, Vanille, Sahne','Berries, vanilla, cream'),p:'11',v:'v',gf:1,a:'G'},
+    {n:T('Сырная тарелка','Käseauswahl','Cheese Selection'),d:T('Немецкие сыры, мёд, орехи','Deutsche Käse, Honig, Nüsse','German cheeses, honey, nuts'),p:'19',v:'v',gf:1,a:'G H'},
+    {n:T('Шоколад и солод','Schokolade & Malz','Chocolate & Malt'),d:T('Мусс, солёная карамель, ржаной хлеб','Mousse, gesalzenes Karamell, Roggenbrot','Mousse, salted caramel, rye bread'),p:'13',v:'v',a:'A C G'}]}]},
+ {id:'bar',feature:{n:T('Noir Old Fashioned','Noir Old Fashioned','Noir Old Fashioned'),d:T('Бурбон, дымный травяной бальзам, горький шоколад, апельсин','Bourbon, rauchiger Kräuterbitter, Bitterschokolade, Orange','Bourbon, smoky herbal bitter, dark chocolate, orange'),p:'16',img:'1470337458703-46ad1756a187'},
+  groups:[
+   {g:T('Коктейли','Cocktails','Cocktails'),items:[
+    {n:T('Berliner Luft','Berliner Luft','Berliner Luft'),d:T('Шнапс, лайм, мята, содовая','Schnaps, Limette, Minze, Soda','Schnapps, lime, mint, soda'),p:'13',v:'vg',gf:1},
+    {n:T('Black Forest','Black Forest','Black Forest'),d:T('Кирш, вишня, ваниль, просекко','Kirsch, Kirsche, Vanille, Prosecco','Kirsch, cherry, vanilla, prosecco'),p:'15',v:'vg',gf:1,a:'O',tag:['hit']},
+    {n:T('Hugo Noir','Hugo Noir','Hugo Noir'),d:T('Бузина, мята, чёрная смородина, просекко','Holunder, Minze, schwarze Johannisbeere, Prosecco','Elderflower, mint, blackcurrant, prosecco'),p:'13',v:'vg',gf:1,a:'O'}]},
+   {g:T('Вино и пиво','Wein & Bier','Wine & Beer'),items:[
+    {n:T('Рислинг Шприц','Riesling Spritz','Riesling Spritz'),d:T('Рислинг Мозеля, бузина, тоник','Mosel-Riesling, Holunder, Tonic','Mosel Riesling, elderflower, tonic'),p:'12',v:'vg',a:'O'},
+    {n:T('Немецкое крафтовое пиво','Deutsches Craft-Bier','German Craft Beer'),d:T('Lager, Pils, Weizen — 0,4 л','Lager, Pils, Weizen — 0,4 l','Lager, Pils, Weizen — 0.4 l'),p:'7',v:'vg',a:'A'},
+    {n:T('Вина по бокалу','Weine im Glas','Wines by the Glass'),d:T('Рислинг, Шпетбургундер, Граубургундер','Riesling, Spätburgunder, Grauburgunder','Riesling, Pinot Noir, Pinot Gris'),p:'9–16',v:'vg',a:'O'}]}
+  ]}
+];
+
+/* ---------- Gallery data ---------- */
+const GAL=[
+ ['1517248135467-4c7edcad34c4',T('Зал ресторана','Gastraum','Dining room')],
+ ['1414235077428-338989a2e8c0',T('Авторское блюдо','Signature-Gericht','Signature dish')],
+ ['1470337458703-46ad1756a187',T('Коктейль','Cocktail','Cocktail')],
+ ['1555396273-367ea4eb4db5',T('Интерьер','Interieur','Interior')],
+ ['1551024601-bec78aea704b',T('Десерт','Dessert','Dessert')],
+ ['1467003909585-2f8a72700288',T('Лосось','Lachs','Salmon')],
+ ['1551218808-94e220e084d2',T('Ужин при свечах','Dinner bei Kerzenlicht','Candlelit dinner')],
+ ['1504674900247-0877df9cc836',T('Сезонное меню','Saisonkarte','Seasonal menu')]
+];
+
+/* ---------- helpers: bundled local photography; no image CDN required ---------- */
+const PHOTO_MAP={
+ '1514933651103-005eec06c04b':'interior', '1517248135467-4c7edcad34c4':'interior',
+ '1414235077428-338989a2e8c0':'steak', '1544025162-d76694265947':'steak',
+ '1600891964092-4316c288032e':'steak', '1470337458703-46ad1756a187':'cocktail',
+ '1555396273-367ea4eb4db5':'lounge', '1578985545062-69928b1d9587':'dessert',
+ '1551024601-bec78aea704b':'dessert', '1467003909585-2f8a72700288':'salmon',
+ '1551218808-94e220e084d2':'table-setting', '1504674900247-0877df9cc836':'roast-dinner',
+ '1559339352-11d035aa65de':'table-setting'
+};
+const localWidth=w=>[240,400,600,800,1000,1200,1600].reduce((a,b)=>Math.abs(b-w)<Math.abs(a-w)?b:a,240);
+const U=(id,w)=>`assets/${PHOTO_MAP[id]||'interior'}-${localWidth(w)}.webp`;
+const SS=(id,ws)=>ws.map(w=>`${U(id,w)} ${w}w`).join(', ');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='de';
+const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
+const tr=o=>o[lang]||o.en;
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
+const guestWord=n=>lang==='ru'?(n%10===1&&n%100!==11?'гость':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'гостя':'гостей')):lang==='de'?(n===1?'Person':'Personen'):(n===1?'guest':'guests');
+
+/* Retry a shared fallback image once, then show a designed placeholder. */
+document.addEventListener('error',e=>{
+  const el=e.target;if(!el||el.tagName!=='IMG')return;
+  if(!el.dataset.fallbackTried){el.dataset.fallbackTried='1';el.removeAttribute('srcset');el.src='assets/interior-1000.webp';return;}
+  const p=el.closest('.ph');if(p){p.dataset.fallback=p.dataset.fallback||el.alt||'NOIR · Restaurant & Bar';p.classList.add('fail')}
+},true);
+
+/* static photos */
+$$('img[data-photo]').forEach(img=>{
+  const ws=img.dataset.w.split(',').map(Number);
+  img.srcset=SS(img.dataset.photo,ws);img.src=U(img.dataset.photo,ws[1]);
+});
+
+/* ---------- Reveal ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -4% 0px'});
+const watch=()=>$$('.rv:not(.in),.rv-title:not(.in),.rv-img:not(.in)').forEach(el=>ro.observe(el));
+
+/* ---------- Menu render ---------- */
+let activeTab='starters';
+const tabsEl=$('#tabs'),panelsEl=$('#panels');
+function badge(txt,title){return `<span class="bd" title="${esc(title)}">${txt}</span>`}
+function dishHTML(it,i){
+  const bd=(it.v==='v'?badge('V',t('leg.v')):it.v==='vg'?badge('VG',t('leg.vg')):'')+(it.gf?badge('GF',t('leg.gf')):'');
+  const tags=(it.tag||[]).map(x=>`<span class="tag${x==='hit'?' hit':''}">${t('tag.'+x)}</span>`).join('');
+  const alg=it.a?`<span class="alg">${it.a}</span>`:'';
+  const meta=(bd||tags||alg)?`<div class="meta">${bd}${tags}${alg}</div>`:'';
+  const thumb=it.img?`<div class="ph thumb" data-fallback="${esc(tr(it.n))}"><img loading="lazy" decoding="async" width="168" height="168" src="${U(it.img,168)}" srcset="${U(it.img,168)} 1x, ${U(it.img,336)} 2x" alt="${esc(tr(it.n))}"></div>`:'';
+  return `<article class="dish" style="--i:${i}">${thumb}<div class="dish-body"><div class="dish-top"><h4>${esc(tr(it.n))}</h4><span class="dots"></span><span class="price">€ ${it.p}</span></div><p>${esc(tr(it.d))}</p>${meta}</div></article>`;
+}
+function renderMenu(){
+  tabsEl.innerHTML='';panelsEl.innerHTML='';
+  MENU.forEach(c=>{
+    const sel=c.id===activeTab;
+    const b=document.createElement('button');
+    b.type='button';b.className='tab';b.id='tab-'+c.id;b.setAttribute('role','tab');b.setAttribute('aria-selected',sel);b.setAttribute('aria-controls','panel-'+c.id);b.tabIndex=sel?0:-1;b.dataset.id=c.id;b.textContent=t('menu.'+c.id);
+    tabsEl.appendChild(b);
+    const f=c.feature;let n=0;
+    const p=document.createElement('div');
+    p.className='menu-panel'+(sel?' show':'');p.id='panel-'+c.id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','tab-'+c.id);
+    p.innerHTML=`<h3 class="cat-title">${t('menu.'+c.id)}</h3>
+      <div class="menu-feature"><div class="ph" data-fallback="${esc(tr(f.n))}"><img loading="lazy" decoding="async" width="1100" height="800" src="${U(f.img,800)}" srcset="${SS(f.img,[500,800,1100])}" sizes="(max-width:960px) 92vw, 560px" alt="${esc(tr(f.n))}"></div>
+      <div class="txt"><span class="eyebrow">${t('menu.pick')}</span><h3>${esc(tr(f.n))}</h3><p>${esc(tr(f.d))}</p><div class="price">€ ${f.p}</div></div></div>
+      <div class="dishes">${c.groups.map(g=>(g.g?`<div class="grp-title" role="heading" aria-level="4">${esc(tr(g.g))}</div>`:'')+g.items.map(it=>dishHTML(it,n++)).join('')).join('')}</div>`;
+    panelsEl.appendChild(p);
+  });
+}
+function selectTab(id,focus){
+  activeTab=id;
+  $$('.tab').forEach(b=>{const on=b.dataset.id===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on){if(focus)b.focus();b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}});
+  $$('.menu-panel').forEach(p=>p.classList.toggle('show',p.id==='panel-'+id));
+}
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)selectTab(b.dataset.id)});
+tabsEl.addEventListener('keydown',e=>{
+  const ids=MENU.map(c=>c.id);let i=ids.indexOf(activeTab);
+  if(e.key==='ArrowRight')i=(i+1)%ids.length;else if(e.key==='ArrowLeft')i=(i-1+ids.length)%ids.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=ids.length-1;else return;
+  e.preventDefault();selectTab(ids[i],true);
+});
+$('#printMenu').onclick=()=>{document.body.classList.add('print-menu');window.print()};
+addEventListener('afterprint',()=>document.body.classList.remove('print-menu'));
+
+/* ---------- Gallery ---------- */
+const gal=$('#gal');
+GAL.forEach((g,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='ph rv-img';b.style.transitionDelay=(i%4)*.08+'s';
+  const big=i===0;
+  b.dataset.fallback=tr(g[1]);
+  b.innerHTML=`<img loading="lazy" decoding="async" width="800" height="600" src="${U(g[0],big?900:600)}" srcset="${SS(g[0],big?[600,900,1200]:[400,600,800])}" sizes="${big?'(max-width:960px) 96vw, 580px':'(max-width:960px) 48vw, 290px'}" alt="${esc(tr(g[1]))}"><span class="gal-caption">${esc(tr(g[1]))}</span>`;
+  b.onclick=()=>openLb(i);gal.appendChild(b);
+});
+function renderGalleryText(){$$('#gal .ph').forEach((b,i)=>{b.querySelector('img').alt=tr(GAL[i][1]);b.setAttribute('aria-label',tr(GAL[i][1]))})}
+
+const lb=$('#lb'),lbImg=$('#lbImg'),lbCount=$('#lbCount');let cur=0,lastFocus=null;
+function preload(i){const n=(i+GAL.length)%GAL.length;(new Image()).src=U(GAL[n][0],1600)}
+function show(i){cur=(i+GAL.length)%GAL.length;lbImg.src=U(GAL[cur][0],1600);lbImg.alt=tr(GAL[cur][1]);lbCount.textContent=(cur+1)+' / '+GAL.length;preload(cur+1);preload(cur-1)}
+function openLb(i){lastFocus=document.activeElement;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('.lb-close').focus()}
+function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+$('.lb-close').onclick=closeLb;$('.lb-prev').onclick=()=>show(cur-1);$('.lb-next').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+let sx=0,sy=0;
+lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(cur+(dx<0?1:-1));else if(dy>90&&Math.abs(dy)>Math.abs(dx))closeLb()},{passive:true});
+addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);
+  else if(e.key==='Tab'){const f=$$('#lb .lb-btn');const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
+});
+
+/* ---------- Mobile nav ---------- */
+const burger=$('#burger'),nav=$('#menu-nav');
+function setNav(open){
+  burger.classList.toggle('open',open);nav.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);
+  document.body.style.overflow=open?'hidden':'';
+  if(open)nav.querySelector('a').focus();
+}
+burger.onclick=()=>setNav(!nav.classList.contains('open'));
+$$('#menu-nav a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
+addEventListener('keydown',e=>{
+  if(!nav.classList.contains('open'))return;
+  if(e.key==='Escape'){setNav(false);burger.focus()}
+  else if(e.key==='Tab'){
+    const f=[...nav.querySelectorAll('a'),...$$('.lang button'),burger];const i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}
+  }
+});
+nav.addEventListener('click',e=>{if(e.target===nav)setNav(false)});
+matchMedia('(min-width:861px)').addEventListener('change',e=>{if(e.matches)setNav(false)});
+
+/* ---------- Scroll: header, progress, parallax, top ---------- */
+const hdr=$('#hdr'),prog=$('#progress'),heroBg=$('#heroBg'),topBtn=$('#top');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let ticking=false;
+function frame(){
+  ticking=false;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  hdr.classList.toggle('scrolled',y>40);
+  prog.style.transform=`scaleX(${max>0?Math.min(y/max,1):0})`;
+  topBtn.classList.toggle('show',y>700);
+  if(!reduce&&y<innerHeight*1.2)heroBg.style.transform=`translate3d(0,${y*.22}px,0)`;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});frame();
+topBtn.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+document.documentElement.style.setProperty('--hdr',(hdr.offsetHeight>0?64:64)+'px');
+
+/* scroll-spy */
+const links=$$('#menu-nav a');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=$(a.getAttribute('href'));if(s)so.observe(s)});
+
+/* counters */
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;co.unobserve(e.target);
+  const el=e.target,end=+el.dataset.count,t0=performance.now(),dur=1800;
+  (function step(now){const p=Math.min((now-t0)/dur,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0);
+}),{threshold:.6});
+$$('[data-count]').forEach(el=>co.observe(el));
+
+/* ---------- Booking ---------- */
+const form=$('#bookForm'),dateEl=$('#date'),guestsEl=$('#guests'),slotsEl=$('#slots'),formMsg=$('#formMsg'),submitBtn=$('#submitBtn');
+let chosen='';
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=new Date();today.setHours(0,0,0,0);const maxDate=new Date(today);maxDate.setMonth(maxDate.getMonth()+3);dateEl.min=iso(today);dateEl.max=iso(maxDate);
+
+function slotRange(day){ /* 0=Sun */
+  const r=day===0?[12*60,20.5*60]:(day===5||day===6)?[17*60,23*60]:[17*60,22*60];
+  const a=[];for(let m=r[0];m<=r[1];m+=30)a.push(pad(Math.floor(m/60))+':'+pad(m%60));return a;
+}
+function renderSlots(){
+  slotsEl.innerHTML='';
+  if(!dateEl.value){slotsEl.innerHTML=`<span class="hint">${t('f.pickdate')}</span>`;chosen='';return}
+  const d=new Date(dateEl.value+'T00:00');
+  const isToday=dateEl.value===iso(today),nowMin=today.getHours()*60+today.getMinutes()+60;
+  const list=slotRange(d.getDay()).filter(s=>{const [h,m]=s.split(':').map(Number);return !isToday||h*60+m>=nowMin});
+  if(!list.length){slotsEl.innerHTML=`<span class="hint">${t('f.noslots')}</span>`;chosen='';return}
+  if(!list.includes(chosen))chosen='';
+  list.forEach(s=>{
+    const b=document.createElement('button');b.type='button';b.className='slot'+(s===chosen?' on':'');b.textContent=s;b.setAttribute('aria-pressed',s===chosen);
+    b.onclick=()=>{chosen=s;$$('.slot').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('#slotMsg').parentElement.classList.remove('err')};
+    slotsEl.appendChild(b);
+  });
+}
+function renderGuests(){
+  const v=guestsEl.value||'2';guestsEl.innerHTML='';
+  for(let i=1;i<=10;i++)guestsEl.add(new Option(i+' '+guestWord(i),i));
+  guestsEl.add(new Option(t('f.more10'),'11'));guestsEl.value=v;
+}
+dateEl.addEventListener('change',()=>{renderSlots();dateEl.closest('.field').classList.remove('err')});
+
+const rules={
+  name:v=>v.trim().length>=2,
+  phone:v=>/^[+()\d\s\-./]{7,}$/.test(v.trim())&&v.replace(/\D/g,'').length>=7,
+  email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+  date:v=>!!v&&v>=iso(today)&&v<=iso(maxDate)
+};
+Object.keys(rules).forEach(id=>$('#'+id).addEventListener('input',e=>e.target.closest('.field').classList.remove('err')));
+
+function nice(d){return new Date(d+'T00:00').toLocaleDateString(LOC[lang],{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function data(){
+  return{name:$('#name').value.trim(),phone:$('#phone').value.trim(),email:$('#email').value.trim(),date:dateEl.value,time:chosen,guests:guestsEl.value>10?'10+':guestsEl.value,note:$('#note').value.trim()};
+}
+function mailtoLink(d){
+  const dn=new Date(d.date+'T00:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const body=`Neue Tischreservierung\n\nName: ${d.name}\nTelefon: ${d.phone}\nE-Mail: ${d.email}\nDatum: ${dn}\nUhrzeit: ${d.time}\nPersonen: ${d.guests}\nWünsche: ${d.note||'—'}\nSprache: ${lang.toUpperCase()}`;
+  return `mailto:${CONFIG.bookingEmail}?subject=${encodeURIComponent('Tischreservierung – '+d.name+', '+d.date+' '+d.time)}&body=${encodeURIComponent(body)}`;
+}
+function setBusy(b){submitBtn.disabled=b;submitBtn.textContent=b?t('f.sending'):t('f.submit')}
+function showPanel(which){
+  form.style.display=which==='form'?'':'none';
+  $('#okBox').classList.toggle('show',which==='ok');$('#failBox').classList.toggle('show',which==='bad');
+  if(which!=='form')$('#booking').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();formMsg.classList.remove('show');
+  let ok=true;
+  Object.keys(rules).forEach(id=>{const el=$('#'+id),good=rules[id](el.value);el.closest('.field').classList.toggle('err',!good);if(!good)ok=false});
+  if(!chosen){$('#slotMsg').parentElement.classList.add('err');ok=false}
+  if(!ok){const f=form.querySelector('.err');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const d=data();
+  if($('#hp').value){return} // Silently ignore bot submissions; never display a false success state.
+  if(!CONFIG.bookingEmail){$('#mailFallback').href=mailtoLink(d);showPanel('bad');return}
+  let last=0;try{last=+localStorage.getItem('noir_last')||0}catch(_){}
+  if(Date.now()-last<CONFIG.cooldownSec*1000){formMsg.textContent=t('err.wait');formMsg.classList.add('show');return}
+  setBusy(true);
+  const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),15000);
+  const dn=nice(d.date);
+  const payload={
+    'Name':d.name,'Telefon':d.phone,'E-Mail':d.email,
+    'Datum':new Date(d.date+'T00:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),
+    'Uhrzeit':d.time,'Personen':d.guests,'Wünsche':d.note||'—','Sprache':lang.toUpperCase(),
+    '_subject':`Tischreservierung – ${d.name}, ${d.date} ${d.time}`,
+    '_template':'table','_captcha':'false','_replyto':d.email,
+    '_autoresponse':fill(t('ar.text'),{name:d.name,date:dn,time:d.time,guests:d.guests})
+  };
+  try{
+    const res=await fetch(CONFIG.endpoint+encodeURIComponent(CONFIG.bookingEmail),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:ctrl.signal});
+    const j=await res.json().catch(()=>({}));
+    if(!res.ok||String(j.success)==='false')throw new Error(j.message||('HTTP '+res.status));
+    try{localStorage.setItem('noir_last',Date.now())}catch(_){}
+    showOk(d);
+  }catch(err){
+    $('#mailFallback').href=mailtoLink(d);showPanel('bad');
+  }finally{clearTimeout(to);setBusy(false)}
+});
+function showOk(d){
+  $('#okText').innerHTML=esc(fill(t('ok.text'),{name:d.name,date:nice(d.date),time:d.time,guests:d.guests,email:d.email}))
+    .replace(esc(nice(d.date)),`<b style="color:var(--gold)">${esc(nice(d.date))}</b>`);
+  showPanel('ok');
+}
+function resetForm(){form.reset();guestsEl.value='2';chosen='';renderSlots();showPanel('form')}
+$('#again').onclick=resetForm;
+$('#retry').onclick=()=>showPanel('form');
+
+/* ---------- Map (loaded on demand) ---------- */
+$('#showMap').onclick=()=>{
+  const m=$('#map');m.innerHTML='<iframe title="Map" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=13.380%2C52.508%2C13.400%2C52.522&layer=mapnik&marker=52.5155%2C13.3906"></iframe>';
+};
+if(/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1){
+  $('#routeBar').href='https://maps.apple.com/?daddr=Friedrichstra%C3%9Fe+112%2C+10117+Berlin';
+}
+
+/* ---------- Language ---------- */
+const metaDesc=$('meta[name="description"]'),ogT=$('meta[property="og:title"]'),ogD=$('meta[property="og:description"]');
+function setLang(l){
+  if(!I18N[l])l='en';lang=l;
+  try{localStorage.setItem('noir_lang',l)}catch(_){}
+  document.documentElement.lang=l;
+  document.title=t('meta.title');metaDesc.content=t('meta.desc');ogT.content=t('meta.title');ogD.content=t('meta.desc');
+  $$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+  $$('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
+  $$('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+  $$('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  renderMenu();renderGalleryText();renderGuests();renderSlots();
+  submitBtn.textContent=t('f.submit');
+  if(lb.classList.contains('open'))lbImg.alt=tr(GAL[cur][1]);
+  watch();
+}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+function detectLang(){
+  try{const s=localStorage.getItem('noir_lang');if(s&&I18N[s])return s}catch(_){}
+  return 'de';
+}
+$('#yr').textContent=new Date().getFullYear();
+setLang(detectLang());
+})();
+</script>
+</body>
+</html>
