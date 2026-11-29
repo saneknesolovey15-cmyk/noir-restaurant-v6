@@ -689,10 +689,7 @@ if(!('IntersectionObserver' in window)){
 }
 /* ================= CONFIG ================= */
 const CONFIG={
-  bookingEmail:'', // Configure a real client-owned inbox before enabling online delivery.
-  endpoint:'https://formsubmit.co/ajax/',          // сервис пересылки форм на e-mail (без сервера)
-  cooldownSec:30,
-  imgQuality:72
+  bookingEnabled:false // Demo only. Connect a server-side booking service before enabling submissions.
 };
 /* ========================================== */
 
@@ -724,8 +721,8 @@ ru:{
 'e.name':'Укажите имя','e.phone':'Введите корректный телефон','e.email':'Введите корректный e-mail','e.date':'Выберите дату','e.time':'Выберите время',
 'f.submit':'Отправить заявку','f.sending':'Отправляем…','f.pickdate':'Сначала выберите дату','f.noslots':'Нет доступных демонстрационных времён. Для реальной брони свяжитесь с рестораном.','f.more10':'Больше 10 — компания',
 'ok.title':'Спасибо!','ok.text':'{name}, ваша заявка на {date} в {time} для {guests} гостей отправлена.','ok.again':'Новая бронь',
-'err.title':'Не удалось отправить','err.text':'Это демонстрационный сайт: форма ещё не подключена к почте ресторана. Для настоящих бронирований сначала настройте адрес получателя и серверную отправку.','err.mail':'Отправить из почты','err.retry':'Попробовать снова','err.wait':'Подождите немного перед повторной отправкой.',
-'ar.text':'Здравствуйте, {name}! Мы получили вашу заявку: {date}, {time}, гостей: {guests}. Подтвердим её в течение часа. NOIR Restaurant & Bar, Friedrichstraße 112, Berlin.',
+'err.title':'Не удалось отправить','err.text':'Это демонстрационная форма. Она проверяет заполнение, но не отправляет и не сохраняет ваши данные. Для реальных заявок требуется отдельный серверный сервис.','err.mail':'Контакты ресторана','err.retry':'Попробовать снова','err.wait':'Подождите немного перед повторной отправкой.',
+'ar.text':'Это демонстрационный сайт. Заявка не отправлена.',
 'con.eyebrow':'Контакты','con.h2':'Как нас <em>найти</em>','con.addr':'Адрес','con.phone':'Телефон','con.email':'E-mail','con.hours':'Часы работы','con.hourstext':'Пн–Чт 17:00–23:30 · Пт–Сб до 01:00<br>Вс 12:00–22:00','con.showmap':'Показать карту','con.mapnote':'Friedrichstraße 112, Berlin-Mitte',
 'foot.imp':'Impressum','foot.priv':'Datenschutz','foot.demo':'Демонстрационный сайт',
 'bar.call':'Позвонить','bar.book':'Бронь','bar.route':'Маршрут',
@@ -754,8 +751,8 @@ de:{
 'e.name':'Bitte Namen angeben','e.phone':'Bitte gültige Telefonnummer eingeben','e.email':'Bitte gültige E-Mail eingeben','e.date':'Bitte Datum wählen','e.time':'Bitte Uhrzeit wählen',
 'f.submit':'Anfrage senden','f.sending':'Wird gesendet …','f.pickdate':'Bitte zuerst ein Datum wählen','f.noslots':'Keine Demo-Zeiten verfügbar. Für eine echte Reservierung kontaktieren Sie bitte das Restaurant.','f.more10':'Mehr als 10 — Gesellschaft',
 'ok.title':'Vielen Dank!','ok.text':'{name}, Ihre Anfrage für den {date} um {time} Uhr für {guests} Personen wurde gesendet.','ok.again':'Neue Reservierung',
-'err.title':'Senden fehlgeschlagen','err.text':'Dies ist eine Demo-Website: Das Formular ist noch nicht mit dem Restaurant verbunden. Vor echten Reservierungen müssen Empfängeradresse und serverseitiger Versand eingerichtet werden.','err.mail':'Per E-Mail-Programm senden','err.retry':'Erneut versuchen','err.wait':'Bitte warten Sie kurz, bevor Sie erneut senden.',
-'ar.text':'Guten Tag {name}, wir haben Ihre Reservierungsanfrage erhalten: {date}, {time} Uhr, {guests} Personen. Wir bestätigen sie innerhalb einer Stunde. NOIR Restaurant & Bar, Friedrichstraße 112, Berlin.',
+'err.title':'Senden fehlgeschlagen','err.text':'Dies ist ein Demo-Formular. Es prüft nur die Eingaben und sendet oder speichert keine Daten. Für echte Anfragen ist ein separater serverseitiger Dienst erforderlich.','err.mail':'Restaurantkontakt','err.retry':'Erneut versuchen','err.wait':'Bitte warten Sie kurz, bevor Sie erneut senden.',
+'ar.text':'Dies ist eine Demo-Website. Es wurde keine Anfrage gesendet.',
 'con.eyebrow':'Kontakt','con.h2':'So <em>finden Sie uns</em>','con.addr':'Adresse','con.phone':'Telefon','con.email':'E-Mail','con.hours':'Öffnungszeiten','con.hourstext':'Mo–Do 17:00–23:30 · Fr–Sa bis 01:00<br>So 12:00–22:00','con.showmap':'Karte anzeigen','con.mapnote':'Friedrichstraße 112, Berlin-Mitte',
 'foot.imp':'Impressum','foot.priv':'Datenschutz','foot.demo':'Demo-Website',
 'bar.call':'Anrufen','bar.book':'Reservieren','bar.route':'Route',
@@ -784,8 +781,8 @@ en:{
 'e.name':'Please enter your name','e.phone':'Please enter a valid phone number','e.email':'Please enter a valid e-mail','e.date':'Please choose a date','e.time':'Please choose a time',
 'f.submit':'Send request','f.sending':'Sending …','f.pickdate':'Please choose a date first','f.noslots':'No demo time slots are available. Contact the restaurant for a real reservation.','f.more10':'More than 10 — group',
 'ok.title':'Thank you!','ok.text':'{name}, your request for {date} at {time} for {guests} guests has been sent.','ok.again':'New booking',
-'err.title':'Could not send','err.text':'This is a demo website: the form is not connected to the restaurant yet. Configure a real recipient and secure server-side delivery before accepting bookings.','err.mail':'Send from mail app','err.retry':'Try again','err.wait':'Please wait a moment before sending again.',
-'ar.text':'Hello {name}, we have received your booking request: {date}, {time}, {guests} guests. We will confirm it within an hour. NOIR Restaurant & Bar, Friedrichstraße 112, Berlin.',
+'err.title':'Could not send','err.text':'This is a demo form. It validates the fields but does not send or store your data. A separate server-side service is required for real requests.','err.mail':'Restaurant contact','err.retry':'Try again','err.wait':'Please wait a moment before sending again.',
+'ar.text':'This is a demo website. No request has been sent.',
 'con.eyebrow':'Contact','con.h2':'How to <em>find us</em>','con.addr':'Address','con.phone':'Phone','con.email':'E-mail','con.hours':'Opening hours','con.hourstext':'Mon–Thu 5–11:30 pm · Fri–Sat until 1 am<br>Sun 12–10 pm','con.showmap':'Show map','con.mapnote':'Friedrichstraße 112, Berlin-Mitte',
 'foot.imp':'Imprint','foot.priv':'Privacy','foot.demo':'Demo website',
 'bar.call':'Call','bar.book':'Book','bar.route':'Route',
@@ -1070,29 +1067,8 @@ form.addEventListener('submit',async e=>{
   if(!ok){const f=form.querySelector('.err');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});return}
   const d=data();
   if($('#hp').value){return} // Silently ignore bot submissions; never display a false success state.
-  if(!CONFIG.bookingEmail){$('#mailFallback').href='#contacts';showPanel('bad');return}
-  let last=0;try{last=+localStorage.getItem('noir_last')||0}catch(_){}
-  if(Date.now()-last<CONFIG.cooldownSec*1000){formMsg.textContent=t('err.wait');formMsg.classList.add('show');return}
-  setBusy(true);
-  const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),15000);
-  const dn=nice(d.date);
-  const payload={
-    'Name':d.name,'Telefon':d.phone,'E-Mail':d.email,
-    'Datum':new Date(d.date+'T00:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),
-    'Uhrzeit':d.time,'Personen':d.guests,'Wünsche':d.note||'—','Sprache':lang.toUpperCase(),
-    '_subject':`Tischreservierung – ${d.name}, ${d.date} ${d.time}`,
-    '_template':'table','_captcha':'false','_replyto':d.email,
-    '_autoresponse':fill(t('ar.text'),{name:d.name,date:dn,time:d.time,guests:d.guests})
-  };
-  try{
-    const res=await fetch(CONFIG.endpoint+encodeURIComponent(CONFIG.bookingEmail),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:ctrl.signal});
-    const j=await res.json().catch(()=>({}));
-    if(!res.ok||String(j.success)==='false')throw new Error(j.message||('HTTP '+res.status));
-    try{localStorage.setItem('noir_last',Date.now())}catch(_){}
-    showOk(d);
-  }catch(err){
-    $('#mailFallback').href='#contacts';showPanel('bad');
-  }finally{clearTimeout(to);setBusy(false)}
+  if(!CONFIG.bookingEnabled){$('#mailFallback').href='#contacts';showPanel('bad');return}
+  // Deliberately no client-side email relay: production booking must use a secure server endpoint.
 });
 function showOk(d){
   $('#okText').innerHTML=esc(fill(t('ok.text'),{name:d.name,date:nice(d.date),time:d.time,guests:d.guests,email:d.email}))
