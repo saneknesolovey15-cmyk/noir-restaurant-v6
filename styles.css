@@ -541,3 +541,23 @@ body{
   box-shadow:none !important;
   filter:none !important;
 }
+
+
+/* Dark native select menus — keep time, date and party options readable */
+.field select{
+  color-scheme:dark;
+  background-color:#12130f;
+  color:#eee5d5;
+}
+.field select option,
+.field select optgroup{
+  background-color:#211b14;
+  color:#eee5d5;
+}
+.field select option:checked{
+  background-color:#8f744d;
+  color:#fff7e8;
+}
+.field select option:disabled{
+  color:#8f8576;
+}
