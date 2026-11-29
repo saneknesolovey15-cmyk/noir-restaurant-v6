@@ -190,7 +190,7 @@ header.scrolled::before{opacity:1}
 .gallery .ph .gal-caption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:38px 18px 16px;text-align:left;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#f1d98a;background:linear-gradient(transparent,rgba(0,0,0,.78));opacity:.9;transition:opacity .35s,transform .35s}
 .gallery .ph:hover .gal-caption{opacity:1;transform:translateY(-3px)}
 .gallery .ph:nth-child(1){grid-column:span 2;grid-row:span 2}
-.gallery .ph:nth-child(4){grid-row:span 2}
+.gallery .ph:nth-child(n+2){grid-column:span 1;grid-row:span 1}
 .gallery .ph::after{content:"+";position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:3.4rem;color:var(--gold);background:rgba(0,0,0,.5);opacity:0;transition:opacity .5s}
 .gallery .ph:hover::after,.gallery .ph:focus-visible::after{opacity:1}
 .gallery .ph:hover img{transform:scale(1.07)}
@@ -454,6 +454,7 @@ footer .links a:hover{color:var(--gold2)}
 
 /* Booking demo confirmation and disclosure */
 .booking-demo-note{margin-top:12px;color:var(--muted);font-size:.78rem;line-height:1.6}
+.date-format-hint{display:block;margin-top:5px;color:var(--muted);font-size:.72rem;letter-spacing:.08em}
 .result.good .ok{border-color:var(--gold);color:var(--gold)}
 .result.good .acts .btn{min-width:190px}
 </style>
@@ -592,7 +593,7 @@ footer .links a:hover{color:var(--gold2)}
         </div>
         <div class="field"><label for="email" data-i18n="f.email"></label><input id="email" name="email" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required><div class="msg" data-i18n="e.email"></div></div>
         <div class="row">
-          <div class="field"><label for="date" data-i18n="f.date"></label><input id="date" name="date" type="date" required><div class="msg" data-i18n="e.date"></div></div>
+          <div class="field"><label for="date" data-i18n="f.date"></label><input id="date" name="date" type="date" required><small class="date-format-hint" id="dateFormatHint">TT.MM.JJJJ</small><div class="msg" data-i18n="e.date"></div></div>
           <div class="field"><label for="guests" data-i18n="f.guests"></label><select id="guests" name="guests"></select></div>
         </div>
         <div class="field"><span class="lbl" id="timeLbl" data-i18n="f.time"></span>
@@ -887,8 +888,8 @@ const GAL=[
  ['1555396273-367ea4eb4db5',T('Лаунж и бар','Lounge und Bar','Lounge and bar')],
  ['1504674900247-0877df9cc836',T('Сезонная кухня','Saisonale Küche','Seasonal cuisine')],
  ['1467003909585-2f8a72700288',T('Лосось из Северного моря','Nordsee-Lachs','North Sea salmon')],
- ['1470337458703-46ad1756a187',T('Авторский коктейль','Signature-Cocktail','Signature cocktail')],
- ['1551024601-bec78aea704b',T('Десерт от шефа','Dessert des Küchenchefs','Chef’s dessert')]
+ ['1551024601-bec78aea704b',T('Десерт от шефа','Dessert des Küchenchefs','Chef’s dessert')],
+ ['1470337458703-46ad1756a187',T('Авторский коктейль','Signature-Cocktail','Signature cocktail')]
 ];
 
 /* ---------- helpers: bundled local photography; no image CDN required ---------- */
@@ -1126,6 +1127,8 @@ function setLang(l){
   if(!I18N[l])l='en';lang=l;
   try{localStorage.setItem('noir_lang',l)}catch(_){}
   document.documentElement.lang=l;
+  const dateFormatHints={de:'TT.MM.JJJJ',ru:'ДД.ММ.ГГГГ',en:'DD.MM.YYYY'};
+  $('#dateFormatHint').textContent=dateFormatHints[l]||dateFormatHints.de;
   document.title=t('meta.title');metaDesc.content=t('meta.desc');ogT.content=t('meta.title');ogD.content=t('meta.desc');
   $$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
   $$('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
