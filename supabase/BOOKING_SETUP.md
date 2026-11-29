@@ -46,3 +46,16 @@ This first backend stage stores requests securely. It does not check live table
 availability and cannot prevent two requests for the same time. Staff confirmation
 is therefore required. A later upgrade can add capacity-aware slot management and
 atomic booking confirmation once the restaurant's table/capacity rules are known.
+
+
+## Frontend integration
+
+The booking form now sends a JSON `POST` request to the configured
+`bookingEndpoint` when both `bookingEnabled: true` and a non-empty endpoint
+are present in `config.js`. The request fields are `name`, `email`, `date`,
+`time`, `guests`, and `message`. The browser never receives the Supabase
+service-role key.
+
+The UI provides sending, success and error states in German, English and Russian.
+Keep `bookingEnabled: false` until the Edge Function has been deployed, its
+allowed production origin is configured, and a real end-to-end test has passed.
