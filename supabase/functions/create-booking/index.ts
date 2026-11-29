@@ -44,8 +44,10 @@ Deno.serve(async (req) => {
 
   if (name.length < 2 || name.length > 100) return response({ error: "Please enter a valid name." }, 400);
   if (email.length > 254 || !emailPattern.test(email)) return response({ error: "Please enter a valid email address." }, 400);
-  if (!datePattern.test(date) || Number.isNaN(Date.parse(date)) || date <= new Date().toISOString().slice(0, 10)) {
-    return response({ error: "Please choose a future date." }, 400);
+  const parsedDate = new Date(`${date}T00:00:00.000Z`);
+  const validCalendarDate = datePattern.test(date) && !Number.isNaN(parsedDate.getTime()) && parsedDate.toISOString().slice(0, 10) === date;
+  if (!validCalendarDate || date <= new Date().toISOString().slice(0, 10)) {
+    return response({ error: "Please choose a valid future date." }, 400);
   }
   if (!timePattern.test(time)) return response({ error: "Please choose an available time." }, 400);
   if (!Number.isInteger(guests) || guests < 1 || guests > 6) return response({ error: "Guest count must be between 1 and 6." }, 400);
