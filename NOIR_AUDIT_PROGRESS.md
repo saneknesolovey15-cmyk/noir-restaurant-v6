@@ -13,16 +13,25 @@
 - Added a server-side Edge Function with input validation and origin checking.
 - Added setup documentation and explicitly kept public booking disabled.
 - This is a request/confirmation workflow, not live availability or instant booking.
-- Deployment, secrets, email notifications, abuse protection and end-to-end tests
-  still require the restaurant owner's Supabase project and production domain.
+
+## Stage 3 — frontend booking integration
+- Connected the form to a configurable Edge Function endpoint.
+- Added localized sending/success/error feedback in DE/EN/RU.
+- Kept the form disabled until backend configuration and end-to-end checks.
+
+## Stage 4 — Supabase deployment preparation
+- Added `supabase/config.toml` with JWT verification disabled only for the public
+  booking-request function, which is required for a website without user login.
+- Documented CLI login, project linking, migration push, secret configuration and
+  function deployment commands.
+- Documented that CORS Origin validation is not authentication and that the
+  unauthenticated endpoint must receive abuse protection before public activation.
+- No Supabase project has been linked and no database/function has been deployed
+  from this repository yet.
 
 ## Current blockers before enabling online requests
-1. Create and configure the Supabase project.
+1. The restaurant owner must create a Supabase project and link it to the CLI.
 2. Confirm real restaurant contact details, hours, domain and booking policy.
-3. Configure notification delivery and abuse protection.
-4. Test the deployed function and database end to end.
-
-- Frontend booking form connected to the configurable Edge Function endpoint.
-- Added localized sending/success/error feedback in DE/EN/RU.
-- Form remains disabled unless both `bookingEnabled` and `bookingEndpoint`
-  are configured; current production activation remains blocked pending Supabase setup.
+3. Add server-side rate limiting/abuse protection and configure notification delivery.
+4. Apply migration, deploy function, then run end-to-end tests with test data.
+5. Keep `bookingEnabled: false` until all checks pass.
