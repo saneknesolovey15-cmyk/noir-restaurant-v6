@@ -467,3 +467,77 @@ body{
 .language-select option{background:#211b14;color:#eee5d5}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:760px){.language-select{min-width:52px;min-height:34px;padding-left:8px;padding-right:22px}}
+
+
+/* NOIR CTA refinement — muted champagne, no harsh ivory flash */
+.btn{
+  background:#b49768;
+  border-color:#b49768;
+  color:#17130e;
+  box-shadow:none;
+  text-shadow:none;
+}
+.btn:hover{
+  background:#a48658;
+  border-color:#a48658;
+  color:#120f0b;
+}
+.btn-light{
+  background:#30271d;
+  border-color:#65533a;
+  color:#e4d5ba;
+}
+.btn-light:hover{
+  background:#3a2f22;
+  border-color:#a88a5b;
+  color:#f0e3ca;
+}
+.btn-line{
+  background:transparent;
+  border-color:rgba(194,160,106,.62);
+  color:#d8c6a5;
+}
+.btn-line:hover{
+  background:rgba(194,160,106,.12);
+  border-color:#b49768;
+  color:#f0e3ca;
+}
+.navright .nav-cta{
+  background:#b49768;
+  border-color:#b49768;
+  color:#17130e;
+}
+.navright .nav-cta:hover{
+  background:rgba(180,151,104,.10);
+  border-color:#b49768;
+  color:#d8c6a5;
+}
+.menu-tab.active,.menu-tab:hover{
+  background:#a98b5d;
+  border-color:#a98b5d;
+  color:#17130e;
+}
+.map-actions .map-open-link,
+.contact-map--live-map .map-open-link{
+  background:#a98b5d;
+  border-color:#a98b5d;
+  color:#17130e;
+}
+.map-actions .map-open-link:hover,
+.contact-map--live-map .map-open-link:hover{
+  background:rgba(169,139,93,.10);
+  border-color:#a98b5d;
+  color:#d8c6a5;
+}
+.booking-form .btn:disabled,
+.booking-form .btn.is-disabled,
+.booking-form .btn:disabled:hover,
+.booking-form .btn.is-disabled:hover{
+  background:#806b4c !important;
+  border-color:#806b4c !important;
+  color:#f0e3ca !important;
+  -webkit-text-fill-color:#f0e3ca;
+  opacity:1 !important;
+  box-shadow:none !important;
+  filter:none !important;
+}
