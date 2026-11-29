@@ -451,3 +451,10 @@ body{
 
 /* Localized booking date format hint */
 .field-hint{font-size:10px;line-height:1.4;color:var(--muted);letter-spacing:.03em;margin-top:-3px}
+
+/* Three-language switcher, matching the primary NOIR navigation */
+.lang-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid rgba(194,160,106,.3);background:rgba(0,0,0,.16)}
+.navright .lang-switch .lang{min-width:34px;min-height:32px;padding:0 8px;border:1px solid transparent;background:transparent;color:var(--muted);font:600 9px/1 var(--sans);letter-spacing:.1em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.navright .lang-switch .lang:hover,.navright .lang-switch .lang:focus-visible{color:var(--white);border-color:rgba(194,160,106,.5);background:rgba(194,160,106,.12)}
+.navright .lang-switch .lang.active{color:#17130e;background:var(--gold);border-color:var(--gold)}
+@media(max-width:760px){.navright{gap:8px}.navright .lang-switch .lang{min-width:30px;min-height:30px;padding:0 6px}}
