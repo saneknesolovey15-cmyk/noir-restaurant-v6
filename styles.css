@@ -458,3 +458,12 @@ body{
 .navright .lang-switch .lang:hover,.navright .lang-switch .lang:focus-visible{color:var(--white);border-color:rgba(194,160,106,.5);background:rgba(194,160,106,.12)}
 .navright .lang-switch .lang.active{color:#17130e;background:var(--gold);border-color:var(--gold)}
 @media(max-width:760px){.navright{gap:8px}.navright .lang-switch .lang{min-width:30px;min-height:30px;padding:0 6px}}
+
+/* Native language picker: opens a reliable RU / DE / EN menu on click */
+.language-picker{display:inline-flex;align-items:center;position:relative}
+.language-picker:after{content:"";position:absolute;right:9px;top:50%;width:5px;height:5px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.language-select{appearance:none;-webkit-appearance:none;min-width:58px;min-height:38px;padding:0 25px 0 11px;border:1px solid rgba(194,160,106,.55);border-radius:0;background:rgba(194,160,106,.07);color:var(--gold);font:700 10px/1 var(--sans);letter-spacing:.12em;cursor:pointer}
+.language-select:hover,.language-select:focus-visible{background:rgba(194,160,106,.16);border-color:var(--gold);outline:2px solid rgba(194,160,106,.3);outline-offset:2px}
+.language-select option{background:#211b14;color:#eee5d5}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.language-select{min-width:52px;min-height:34px;padding-left:8px;padding-right:22px}}
