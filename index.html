@@ -76,7 +76,7 @@
   <form class="booking-form" id="booking-form">
    <div class="field"><label for="booking-name" data-i18n="bookingName">Ihr Name</label><input id="booking-name" name="name" autocomplete="name" required></div>
    <div class="field"><label for="booking-email" data-i18n="bookingEmail">E-Mail-Adresse</label><input id="booking-email" name="email" type="email" autocomplete="email" required></div>
-   <div class="field"><label for="booking-date" data-i18n="bookingDate">Wunschtermin</label><input id="booking-date" name="date" type="date" required></div>
+   <div class="field"><label for="booking-date" data-i18n="bookingDate">Wunschtermin</label><input id="booking-date" name="date" type="text" inputmode="numeric" autocomplete="off" placeholder="TT.MM.JJJJ" aria-describedby="booking-date-hint" required><small class="field-hint" id="booking-date-hint" data-i18n="dateFormat">TT.MM.JJJJ</small></div>
    <div class="field"><label for="booking-time" data-i18n="bookingTime">Uhrzeit</label><select id="booking-time" name="time"><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
    <div class="field"><label for="booking-guests" data-i18n="bookingGuests">Personen</label><select id="booking-guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
    <div class="field"><label for="booking-message" data-i18n="bookingMessage">Nachricht (optional)</label><input id="booking-message" name="message"></div>
