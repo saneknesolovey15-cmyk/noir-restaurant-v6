@@ -682,14 +682,8 @@ if(!('IntersectionObserver' in window)){
   };
 }
 /* ================= CONFIG ================= */
-const CONFIG={
-  bookingEnabled:false // Demo only. Connect a server-side booking service before enabling submissions.
-};
-/* ========================================== */
-
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const T=(ru,de,en)=>({ru,de,en});
-const LOC={ru:'ru-RU',de:'de-DE',en:'en-GB'};
 
 /* ---------- i18n dictionary ---------- */
 const I18N={
@@ -1000,7 +994,7 @@ const co=new IntersectionObserver(es=>es.forEach(e=>{
 $$('[data-count]').forEach(el=>co.observe(el));
 
 /* ---------- Booking ---------- */
-const form=$('#bookForm'),dateEl=$('#date'),guestsEl=$('#guests'),slotsEl=$('#slots');
+const form=$('#bookForm'),dateEl=$('#date'),guestsEl=$('#guests'),slotsEl=$('#slots'),submitBtn=$('#submitBtn');
 let chosen='';
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=new Date();today.setHours(0,0,0,0);const maxDate=new Date(today);maxDate.setMonth(maxDate.getMonth()+3);dateEl.min=iso(today);dateEl.max=iso(maxDate);
