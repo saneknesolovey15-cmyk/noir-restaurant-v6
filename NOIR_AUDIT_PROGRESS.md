@@ -21,3 +21,8 @@
 2. Confirm real restaurant contact details, hours, domain and booking policy.
 3. Configure notification delivery and abuse protection.
 4. Test the deployed function and database end to end.
+
+- Frontend booking form connected to the configurable Edge Function endpoint.
+- Added localized sending/success/error feedback in DE/EN/RU.
+- Form remains disabled unless both `bookingEnabled` and `bookingEndpoint`
+  are configured; current production activation remains blocked pending Supabase setup.
