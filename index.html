@@ -126,18 +126,17 @@ header.scrolled::before{opacity:1}
 .rv-img img{transform:scale(1);transition:transform 1.8s var(--ease)}
 .rv-img.in img{transform:scale(1)}
 
-/* About */
-.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,90px);align-items:center}
-.about-imgs{position:relative;padding-bottom:70px}
-.about-imgs .a1{width:78%;aspect-ratio:4/5}
-.about-imgs .a2{position:absolute;right:0;bottom:0;width:50%;aspect-ratio:1;border:10px solid var(--bg)}
-.about-imgs::before{content:"";position:absolute;left:-18px;top:-18px;width:60%;height:60%;border:1px solid var(--gold);opacity:.5}
-.about-text p{margin-bottom:18px;color:var(--muted)}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
-.feat div{border-top:1px solid var(--line);padding-top:14px;font-size:.9rem;color:var(--muted)}
-.feat b{display:block;font-family:var(--serif);font-size:1.4rem;color:var(--text);font-weight:500}
-.sign{font-family:var(--serif);font-style:italic;font-size:1.9rem;color:var(--gold);margin-top:26px}
-.sign small{display:block;font-family:var(--sans);font-style:normal;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+/* About — full-width editorial story */
+.about-grid{display:block;width:min(100%,1180px);margin-inline:auto}
+.about-text{width:100%;max-width:none}
+.about-text h2{max-width:1040px;margin:0 0 clamp(28px,4vw,48px);font-size:clamp(2.8rem,6.6vw,6.2rem);line-height:.98;letter-spacing:-.035em}
+.about-story{width:100%;max-width:1120px}
+.about-story p{margin:0 0 20px;color:var(--muted);font-size:clamp(1rem,1.28vw,1.16rem);line-height:1.9;max-width:none}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,42px);margin-top:clamp(36px,5vw,58px)}
+.feat div{border-top:1px solid var(--line);padding-top:16px;font-size:.9rem;color:var(--muted)}
+.feat b{display:block;font-family:var(--serif);font-size:1.45rem;color:var(--text);font-weight:500;margin-bottom:5px}
+.sign{font-family:var(--serif);font-style:italic;font-size:1.9rem;color:var(--gold);margin-top:32px;text-align:right}
+.sign small{display:block;font-family:var(--sans);font-style:normal;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:5px}
 
 /* Menu */
 #menu{background:var(--bg2)}
@@ -631,15 +630,12 @@ footer .links a:hover{color:var(--gold2)}
 <!-- ABOUT -->
 <section id="about">
   <div class="wrap about-grid">
-    <div class="about-imgs rv left">
-      <div class="ph a1 rv-img" data-fallback="Restaurant interior"><img loading="lazy" decoding="async" width="1000" height="1250" data-photo="1517248135467-4c7edcad34c4" data-w="600,900,1200" sizes="(max-width:960px) 72vw, 460px" alt=""></div>
-      <div class="ph a2 rv-img" data-fallback="Table setting" style="transition-delay:.25s"><img loading="lazy" decoding="async" width="800" height="800" data-photo="1551218808-94e220e084d2" data-w="400,640,900" sizes="(max-width:960px) 46vw, 300px" alt="Elegante Tischdekoration im NOIR"></div>
-    </div>
-    <div class="about-text rv right">
-      <span class="eyebrow" data-i18n="about.eyebrow"></span>
+    <div class="about-text rv">
       <h2 class="rv-title" data-i18n-html="about.h2"></h2>
-      <p data-i18n="about.p1"></p>
-      <p data-i18n="about.p2"></p>
+      <div class="about-story">
+        <p data-i18n="about.p1"></p>
+        <p data-i18n="about.p2"></p>
+      </div>
       <div class="feat">
         <div><b data-i18n="about.f1t"></b><span data-i18n="about.f1d"></span></div>
         <div><b data-i18n="about.f2t"></b><span data-i18n="about.f2d"></span></div>
