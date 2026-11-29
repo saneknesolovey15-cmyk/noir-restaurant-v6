@@ -19,10 +19,10 @@
 <header class="header">
  <div class="wrap nav">
   <a class="brand" href="#home" aria-label="NOIR — Startseite"><strong id="restaurant-name">NOIR</strong><small>CONTEMPORARY DINING</small></a>
-  <nav class="navlinks" aria-label="Hauptnavigation">
+  <nav class="navlinks" id="primary-navigation" aria-label="Hauptnavigation">
    <a href="#home" data-i18n="home">Start</a><a href="#about" data-i18n="story">Philosophie</a><a href="#menu" data-i18n="menu">Speisekarte</a><a href="#moments" data-i18n="moments">Erlebnisse</a><a href="#gallery" data-i18n="gallery">Galerie</a><a href="#contact" data-i18n="contact">Kontakt</a>
   </nav>
-  <div class="navright"><button class="lang" id="language" type="button" aria-label="Sprache wechseln">DE</button><a class="btn nav-cta" href="#booking" data-i18n="reserve">Tisch reservieren</a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button></div>
+  <div class="navright"><button class="lang" id="language" type="button" aria-label="Sprache wechseln">DE</button><a class="btn nav-cta" href="#booking" data-i18n="reserve">Tisch reservieren</a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="primary-navigation">☰</button></div>
  </div>
 </header>
 <main>
@@ -100,9 +100,9 @@
     <iframe
       class="map-frame"
       id="map-frame"
-      title="NOIR – Friedrichstraße 112, Berlin auf OpenStreetMap"
+      title="NOIR – Friedrichstraße 112, Berlin auf Google Maps"
       src="https://maps.google.com/maps?q=Friedrichstra%C3%9Fe%20112%2C%2010117%20Berlin%2C%20Germany&output=embed"
-      loading="eager"
+      loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
       allowfullscreen>
     </iframe>
