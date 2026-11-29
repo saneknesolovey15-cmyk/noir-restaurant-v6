@@ -61,3 +61,29 @@ Editorial contemporary dining: warm ivory surfaces, charcoal sections, muted bra
 2. Finish the configuration-driven content model and move menu/event/gallery data out of interaction code.
 3. Build/refresh dedicated legal and content pages.
 4. Implement a real booking adapter only after the restaurant's recipient/service and privacy requirements are supplied.
+
+
+## QA pass — 2026-11-29
+
+### Completed in this pass
+- Added the missing `--line` theme token used by separators and header borders.
+- Added visible keyboard-focus styling for links, buttons and form controls.
+- Translated all eight sample menu items (names, descriptions and dietary tags) into German, English and Russian; changing language now refreshes the currently selected menu category.
+- Fixed menu category `aria-pressed` state updates.
+- Added an explicit `aria-controls` relationship for the mobile navigation and made Escape close the mobile menu and return focus to its toggle.
+- Improved gallery lightbox keyboard behavior: opening moves focus to the close button; closing restores focus to the gallery trigger.
+- Changed the booking date minimum to use the visitor's local calendar date rather than UTC.
+
+### Static checks
+- JavaScript syntax parsing: passed.
+- Duplicate HTML IDs: none found.
+- Internal fragment links: all targets found.
+- Local HTML/CSS/JS/image references: all found in the repository tree.
+- Booking submit remains disabled while no booking backend is configured.
+
+### Still not verified
+- A real browser session and visual QA at desktop, tablet and mobile widths have not been run in this pass.
+- Keyboard focus trapping inside the gallery lightbox is not implemented yet.
+- Demo contact details, menu prices, address, map location, event content and imagery must be replaced with a real restaurant's verified information.
+- Legal pages remain templates and require the actual operator's details and qualified review.
+- Real online booking is still not connected.
