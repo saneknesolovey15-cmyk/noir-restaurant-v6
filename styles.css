@@ -294,3 +294,18 @@ body{
 .map-frame{width:100%;height:430px;display:block;border:0;opacity:1;filter:grayscale(.35) sepia(.12) brightness(.96) contrast(1.02);background:#d8d0bf}
 .map-fallback{min-height:430px;display:flex;align-items:center;justify-content:center;padding:30px;background:#211b14;color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:760px){.contact-map,.map-frame,.map-fallback{height:320px;min-height:320px}}
+
+
+/* Map fallback action stays available even when third-party iframe tiles are blocked */
+.contact-map{position:relative;overflow:hidden}
+.contact-map .map-frame{background:#211b14}
+.map-open-link{
+ position:absolute;right:14px;bottom:14px;z-index:2;
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:36px;padding:0 13px;
+ background:rgba(18,19,15,.92);border:1px solid rgba(194,160,106,.72);
+ color:#e8d8ba;font:600 9px/1.2 var(--sans);
+ letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+}
+.map-open-link:hover{background:#c2a06a;color:#17130e}
+@media(max-width:760px){.map-open-link{right:10px;bottom:10px}}
