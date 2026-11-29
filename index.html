@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/hero-1600.webp">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=lang-picker-20261129">
 <script src="config.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js?v=lang-picker-20261129" defer></script>
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>Contemporary dining · Berlin</span><a href="#contact">+49 30 1234 5678</a></div></div>
@@ -22,7 +22,7 @@
   <nav class="navlinks" id="primary-navigation" aria-label="Hauptnavigation">
    <a href="#home" data-i18n="home">Start</a><a href="#about" data-i18n="story">Philosophie</a><a href="#menu" data-i18n="menu">Speisekarte</a><a href="#moments" data-i18n="moments">Erlebnisse</a><a href="#gallery" data-i18n="gallery">Galerie</a><a href="#contact" data-i18n="contact">Kontakt</a>
   </nav>
-  <div class="navright"><div class="lang-switch" role="group" aria-label="Sprache wählen"><button class="lang" type="button" data-lang="ru" aria-pressed="false">RU</button><button class="lang" type="button" data-lang="de" aria-pressed="true">DE</button><button class="lang" type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="btn nav-cta" href="#booking" data-i18n="reserve">Tisch reservieren</a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="primary-navigation">☰</button></div>
+  <div class="navright"><label class="language-picker"><span class="sr-only">Sprache wählen</span><select id="language-select" class="language-select" aria-label="Sprache wählen"><option value="ru">RU</option><option value="de" selected>DE</option><option value="en">EN</option></select></label><a class="btn nav-cta" href="#booking" data-i18n="reserve">Tisch reservieren</a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="primary-navigation">☰</button></div>
  </div>
 </header>
 <main>
