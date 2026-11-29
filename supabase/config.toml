@@ -1,0 +1,5 @@
+# Supabase CLI project configuration.
+# The booking form calls this function without a user JWT.
+# Keep the frontend disabled until public-endpoint abuse protection is in place.
+[functions.create-booking]
+verify_jwt = false
