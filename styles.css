@@ -73,3 +73,4 @@
   .dish-price{font-size:19px}
   .contact-row a,.contact-row strong{font-size:18px}
 }
+.booking-note strong{display:inline-block;color:var(--gold);font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}.booking-note a{display:inline-block;margin-top:6px;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(194,160,106,.55);text-underline-offset:4px;overflow-wrap:anywhere}.booking-note a:hover{color:var(--gold)}
