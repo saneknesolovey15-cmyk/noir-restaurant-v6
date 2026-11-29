@@ -309,3 +309,13 @@ body{
 }
 .map-open-link:hover{background:#c2a06a;color:#17130e}
 @media(max-width:760px){.map-open-link{right:10px;bottom:10px}}
+
+
+/* Reliable map presentation: keep the external route action visible below the map */
+.contact-map{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:#17140f;border:1px solid rgba(194,160,106,.28)}
+.contact-map .map-frame{width:100%;height:370px;min-height:370px;display:block;flex:0 0 370px;border:0;opacity:1;filter:grayscale(.25) sepia(.1) brightness(.96) contrast(1.02);background:#d8d0bf}
+.map-actions{min-height:54px;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#17140f}
+.map-actions span{font:600 8px/1.5 var(--sans);letter-spacing:.13em;color:#b9aa91}
+.map-actions .map-open-link{position:static;z-index:auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;background:#c2a06a;border:1px solid #c2a06a;color:#17130e;font:700 8px/1.2 var(--sans);letter-spacing:.12em;text-decoration:none;white-space:nowrap}
+.map-actions .map-open-link:hover{background:transparent;color:#c2a06a}
+@media(max-width:760px){.contact-map .map-frame{height:280px;min-height:280px;flex-basis:280px}.map-actions{align-items:flex-start;flex-direction:column}.map-actions .map-open-link{width:100%}}
