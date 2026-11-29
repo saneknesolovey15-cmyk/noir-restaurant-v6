@@ -96,6 +96,7 @@ Editorial contemporary dining: warm ivory surfaces, charcoal sections, muted bra
 - Kept the existing 760px phone breakpoint, which adjusts the menu panel to the shorter mobile header.
 - Removed the mobile rule that hid the final gallery image; all five gallery items now have a place in the two-column mobile grid.
 - Added the missing initial `aria-pressed="false"` state to the main-courses menu tab.
+- Allowed long email/contact strings to wrap on narrow screens.
 
 ### Responsive rules reviewed
 - Main content wrapper uses a fluid width with fixed side gutters.
@@ -106,4 +107,4 @@ Editorial contemporary dining: warm ivory surfaces, charcoal sections, muted bra
 - Reduced-motion preference disables reveal movement and transitions.
 
 ### Browser-only checks still outstanding
-No live browser/device emulation was available during this pass. Actual screenshots, computed overflow measurements, touch interaction, font loading, image crop review, and visual inspection at representative widths (1440px, 1024px, 768px, 390px and 320px) remain to be performed in a browser before calling responsive QA complete.
+No live browser/device emulation was available during this pass. Actual screenshots, computed overflow measurements, touch interaction, font loading, image crop review, and visual inspection at representative widths (1440px, 1024px, 768px, 390px and 320px) remain to be performed in a browser before calling responsive QA complete. Static checks after the fixes passed: JavaScript syntax, balanced CSS braces, breakpoint ordering, all menu-tab ARIA states, unique HTML IDs, valid internal anchors, and existing local asset references.
