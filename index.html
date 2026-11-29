@@ -1126,6 +1126,10 @@ function setLang(l){
   if(!I18N[l])l='en';lang=l;
   try{localStorage.setItem('noir_lang',l)}catch(_){}
   document.documentElement.lang=l;
+  // Native date controls use the language of the input, which may differ from the page UI.
+  const dateLocale={ru:'ru-RU',de:'de-DE',en:'en-GB'}[l]||'de-DE';
+  dateEl.lang=dateLocale;
+  dateEl.closest('.field').lang=dateLocale;
   document.title=t('meta.title');metaDesc.content=t('meta.desc');ogT.content=t('meta.title');ogD.content=t('meta.desc');
   $$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
   $$('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
