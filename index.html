@@ -22,7 +22,7 @@
   <nav class="navlinks" id="primary-navigation" aria-label="Hauptnavigation">
    <a href="#home" data-i18n="home">Start</a><a href="#about" data-i18n="story">Philosophie</a><a href="#menu" data-i18n="menu">Speisekarte</a><a href="#moments" data-i18n="moments">Erlebnisse</a><a href="#gallery" data-i18n="gallery">Galerie</a><a href="#contact" data-i18n="contact">Kontakt</a>
   </nav>
-  <div class="navright"><button class="lang" id="language" type="button" aria-label="Sprache wechseln">DE</button><a class="btn nav-cta" href="#booking" data-i18n="reserve">Tisch reservieren</a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="primary-navigation" aria-expanded="false">☰</button></div>
+  <div class="navright"><button class="lang" id="language" type="button" aria-label="Sprache wechseln">DE</button><a class="btn nav-cta" href="#booking" data-i18n="reserve">Tisch reservieren</a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="primary-navigation">☰</button></div>
  </div>
 </header>
 <main>
@@ -44,7 +44,7 @@
 <section class="section menu-section" id="menu">
  <div class="wrap">
   <div class="section-head"><div><div class="eyebrow" data-i18n="menuKicker">Aus unserer Küche</div><h2 data-i18n="menuTitle">Die Speisekarte.</h2></div><p data-i18n="menuText">Eine kleine Auswahl unserer saisonalen Küche. Das Angebot kann sich je nach Verfügbarkeit ändern.</p></div>
-  <div class="menu-tabs" role="group" aria-label="Menükategorien"><button class="menu-tab active" aria-pressed="true" data-category="all" data-i18n="all">Alle</button><button class="menu-tab" aria-pressed="false" data-category="starters" data-i18n="starters">Vorspeisen</button><button class="menu-tab" aria-pressed="false" data-category="mains" data-i18n="mains">Hauptgänge</button><button class="menu-tab" aria-pressed="false" data-category="desserts" data-i18n="desserts">Desserts</button></div>
+  <div class="menu-tabs" role="group" aria-label="Menükategorien"><button class="menu-tab active" data-category="all" data-i18n="all">Alle</button><button class="menu-tab" data-category="starters" data-i18n="starters">Vorspeisen</button><button class="menu-tab" data-category="mains" data-i18n="mains">Hauptgänge</button><button class="menu-tab" data-category="desserts" data-i18n="desserts">Desserts</button></div>
   <div class="menu-grid" id="menu-items" aria-live="polite"></div>
   <div class="menu-foot"><span data-i18n="menuNote">Alle Preise in Euro. Allergene und Zusatzstoffe erfragen Sie bitte bei unserem Team.</span><span>NOIR · MENU</span></div>
  </div>
@@ -72,7 +72,7 @@
 </section>
 <section class="section booking" id="booking">
  <div class="wrap booking-layout">
-  <div class="booking-copy"><div class="eyebrow" data-i18n="bookingKicker">Ihr Platz wartet</div><h2 data-i18n="bookingTitle">Wir freuen uns auf Sie.</h2><p data-i18n="bookingText">Reservierungen werden derzeit telefonisch oder per E-Mail entgegengenommen. Das Online-Formular wird nach Einrichtung des Buchungssystems freigeschaltet.</p><div class="booking-note"><strong>NOIR · RESERVIERUNG</strong><br><a id="booking-phone" href="tel:+493012345678">+49 30 1234 5678</a><br><a id="booking-contact-email" href="mailto:reservierung@noir-berlin.de">reservierung@noir-berlin.de</a></div></div>
+  <div class="booking-copy"><div class="eyebrow" data-i18n="bookingKicker">Ihr Platz wartet</div><h2 data-i18n="bookingTitle">Wir freuen uns auf Sie.</h2><p data-i18n="bookingText">Reservierungen werden derzeit telefonisch oder per E-Mail entgegengenommen. Das Online-Formular wird nach Einrichtung des Buchungssystems freigeschaltet.</p><div class="booking-note">NOIR · RESERVIERUNG<br>Telefonisch oder per E-Mail erreichbar</div></div>
   <form class="booking-form" id="booking-form">
    <div class="field"><label for="booking-name" data-i18n="bookingName">Ihr Name</label><input id="booking-name" name="name" autocomplete="name" required></div>
    <div class="field"><label for="booking-email" data-i18n="bookingEmail">E-Mail-Adresse</label><input id="booking-email" name="email" type="email" autocomplete="email" required></div>
@@ -96,37 +96,20 @@
    </div>
    <a class="btn btn-line" id="directions" href="#" target="_blank" rel="noopener" data-i18n="directions">Route planen <span class="arrow">↗</span></a>
   </div>
-  <div class="contact-map contact-map--schematic" role="img" aria-label="Schematische Orientierungskarte für NOIR in der Friedrichstraße 112, Berlin-Mitte">
-   <div class="map-art">
-    <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-     <rect width="760" height="430" fill="#25251e"/>
-     <g fill="#303128" stroke="#484536" stroke-width="1">
-      <path d="M25 25h155v95H25zM195 25h145v95H195zM355 25h150v95H355zM520 25h210v95H520zM25 145h155v100H25zM195 145h145v100H195zM355 145h150v100H355zM520 145h210v100H520zM25 270h155v130H25zM195 270h145v130H195zM355 270h150v130H355zM520 270h210v130H520z"/>
-     </g>
-     <g fill="none" stroke="#6b604b" stroke-width="12" opacity=".8">
-      <path d="M0 132H760M0 257H760M185 0V430M345 0V430M510 0V430"/>
-     </g>
-     <g fill="none" stroke="#b49a6c" stroke-width="2" opacity=".7">
-      <path d="M0 132H760M185 0V430"/>
-     </g>
-     <g fill="#b9aa91" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">
-      <text x="34" y="115">ORANIENBURGER STR.</text>
-      <text x="34" y="240">FRIEDRICHSTRASSE</text>
-      <text x="530" y="285">BERLIN-MITTE</text>
-      <text x="540" y="405">SCHEMATISCHE KARTE</text>
-     </g>
-     <g transform="translate(420 196)">
-      <circle r="31" fill="#c2a06a" opacity=".18"/>
-      <circle r="19" fill="#c2a06a" opacity=".3"/>
-      <path d="M0-24c-12 0-21 9-21 21 0 16 21 37 21 37S21 13 21-3C21-15 12-24 0-24Z" fill="#c2a06a" stroke="#f0dfbd" stroke-width="2"/>
-      <circle cy="-4" r="6" fill="#17130e"/>
-     </g>
-     <path d="M442 190h120" stroke="#c2a06a" stroke-width="1.5"/>
-     <text x="572" y="187" fill="#f0dfbd" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">NOIR</text>
-     <text x="572" y="207" fill="#b9aa91" font-family="Arial,sans-serif" font-size="10">FRIEDRICHSTRASSE 112</text>
-    </svg>
-   </div>
-   <div class="map-actions"><span>FRIEDRICHSTRASSE 112 · 10117 BERLIN</span><a class="map-open-link" id="map-open-link" href="https://www.google.com/maps/search/?api=1&amp;query=Friedrichstrasse+112+Berlin" target="_blank" rel="noopener">KARTE &amp; ROUTE ÖFFNEN ↗</a></div>
+  <div class="contact-map contact-map--live-map">
+    <iframe
+      class="map-frame"
+      id="map-frame"
+      title="NOIR – Friedrichstraße 112, Berlin auf Google Maps"
+      src="https://maps.google.com/maps?q=Friedrichstra%C3%9Fe%20112%2C%2010117%20Berlin%2C%20Germany&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen>
+    </iframe>
+    <div class="map-actions">
+      <span>FRIEDRICHSTRASSE 112 · 10117 BERLIN</span>
+      <a class="map-open-link" id="map-open-link" href="https://www.google.com/maps/search/?api=1&amp;query=Friedrichstrasse+112+Berlin" target="_blank" rel="noopener">KARTE &amp; ROUTE ÖFFNEN ↗</a>
+    </div>
   </div>
  </div>
 </section>
