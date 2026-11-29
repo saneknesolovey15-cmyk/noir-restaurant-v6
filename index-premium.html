@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f0e9">
+<meta name="description" content="NOIR — Contemporary Dining. Saisonale Küche, ausgewählte Zutaten und besondere Abende in Berlin.">
+<meta name="robots" content="noindex,follow">
+<title>NOIR — Contemporary Dining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/hero-1600.webp">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="topline"><div class="wrap"><span>Contemporary dining · Berlin</span><a href="#contact">+49 30 1234 5678</a></div></div>
+<header class="header">
+ <div class="wrap nav">
+  <a class="brand" href="#home" aria-label="NOIR — Startseite"><strong id="restaurant-name">NOIR</strong><small>CONTEMPORARY DINING</small></a>
+  <nav class="navlinks" aria-label="Hauptnavigation">
+   <a href="#home" data-i18n="home">Start</a><a href="#about" data-i18n="story">Philosophie</a><a href="#menu" data-i18n="menu">Speisekarte</a><a href="#moments" data-i18n="moments">Erlebnisse</a><a href="#gallery" data-i18n="gallery">Galerie</a><a href="#contact" data-i18n="contact">Kontakt</a>
+  </nav>
+  <div class="navright"><button class="lang" id="language" type="button" aria-label="Sprache wechseln">DE</button><a class="btn nav-cta" href="#booking" data-i18n="reserve">Tisch reservieren</a><button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button></div>
+ </div>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="wrap hero-content">
+  <div class="eyebrow" data-i18n="kicker">Ein Ort für besondere Abende</div>
+  <h1 class="serif" data-i18n-html="headline">Geschmack, der <em>bleibt.</em></h1>
+  <p class="hero-copy" data-i18n="intro">Eine moderne Küche, ehrliche Zutaten und die Freude daran, Menschen an einem Tisch zusammenzubringen.</p>
+  <div class="hero-actions"><a class="btn btn-light" href="#menu" data-i18n="discover">Das NOIR entdecken <span class="arrow">↗</span></a><a class="btn btn-line" href="#booking">Reservierung <span class="arrow">↗</span></a></div>
+ </div>
+ <div class="wrap hero-meta"><span><i></i> Saisonale Küche</span><span><i></i> Bewusster Genuss</span><span><i></i> Berlin Mitte</span></div>
+</section>
+<section class="section">
+ <div class="wrap intro">
+  <div class="intro-image reveal"><img src="assets/interior-1000.webp" srcset="assets/interior-600.webp 600w, assets/interior-1000.webp 1000w, assets/interior-1600.webp 1600w" sizes="(max-width:760px) 90vw, 48vw" alt="Stilvoll gestalteter Gastraum des NOIR" loading="lazy"></div>
+  <div class="intro-copy reveal" id="about"><div class="eyebrow" data-i18n="storyKicker">Unsere Philosophie</div><h2 data-i18n="storyTitle">Zeit für das Wesentliche.</h2><p data-i18n="storyText">Im NOIR begegnen sich saisonale Produkte, klare Aromen und eine entspannte Gastlichkeit. Wir glauben an Gerichte mit Charakter – sorgfältig komponiert, ohne unnötige Umwege.</p><div class="signature"><img src="assets/chef-portrait-placeholder.webp" alt="" onerror="this.style.display='none'"><div><strong data-i18n="signature">Die Küche des NOIR</strong><small data-i18n="signatureRole">Saisonale Küche · Berlin</small></div></div></div>
+ </div>
+</section>
+<section class="section menu-section" id="menu">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow" data-i18n="menuKicker">Aus unserer Küche</div><h2 data-i18n="menuTitle">Die Speisekarte.</h2></div><p data-i18n="menuText">Eine kleine Auswahl unserer saisonalen Küche. Das Angebot kann sich je nach Verfügbarkeit ändern.</p></div>
+  <div class="menu-tabs" role="group" aria-label="Menükategorien"><button class="menu-tab active" data-category="all" data-i18n="all">Alle</button><button class="menu-tab" data-category="starters" data-i18n="starters">Vorspeisen</button><button class="menu-tab" data-category="mains" data-i18n="mains">Hauptgänge</button><button class="menu-tab" data-category="desserts" data-i18n="desserts">Desserts</button></div>
+  <div class="menu-grid" id="menu-items" aria-live="polite"></div>
+  <div class="menu-foot"><span data-i18n="menuNote">Alle Preise in Euro. Allergene und Zusatzstoffe erfragen Sie bitte bei unserem Team.</span><span>NOIR · MENU</span></div>
+ </div>
+</section>
+<section class="experience" id="moments">
+ <div class="experience-image" role="img" aria-label="Atmosphärischer Einblick in das Restaurant"></div>
+ <div class="experience-copy reveal"><div class="eyebrow" data-i18n="experienceKicker">Der richtige Rahmen</div><h2 data-i18n="experienceTitle">Ein Abend, der in Erinnerung bleibt.</h2><p data-i18n="experienceText">Ob ein ruhiges Dinner zu zweit, ein langer Abend mit Freunden oder ein besonderer Anlass – unser Team freut sich darauf, Sie willkommen zu heißen.</p><a class="btn btn-line" href="#contact" data-i18n="private">Private Dining anfragen <span class="arrow">↗</span></a></div>
+</section>
+<section class="section">
+ <div class="wrap events">
+  <div class="event-image reveal"><img src="assets/roast-dinner-1000.webp" srcset="assets/roast-dinner-600.webp 600w, assets/roast-dinner-1000.webp 1000w, assets/roast-dinner-1600.webp 1600w" sizes="(max-width:760px) 90vw, 55vw" alt="Saisonal angerichtetes Dinner" loading="lazy"><div class="event-stamp">Seasonal<br>moments</div></div>
+  <div class="event-copy reveal"><div class="eyebrow" data-i18n="eventKicker">Besondere Momente</div><h2 data-i18n="eventTitle">Menü für besondere Anlässe.</h2><p data-i18n="eventText">Entdecken Sie unsere wechselnden saisonalen Menüs und ausgewählte Abende rund um Genuss, Wein und Begegnung.</p><div class="event-details"><span data-i18n="eventDate">Saisonales Menü</span><span data-i18n="eventPlace">Nach Reservierung</span></div><a class="btn btn-line" href="#booking">Anfragen <span class="arrow">↗</span></a></div>
+ </div>
+</section>
+<section class="section gallery" id="gallery">
+ <div class="wrap"><div class="section-head"><div><div class="eyebrow" data-i18n="galleryKicker">Einblicke</div><h2 data-i18n="galleryTitle">NOIR in Bildern.</h2></div><p>Ein kleiner Eindruck von Küche, Atmosphäre und den Details, die einen Abend besonders machen.</p></div>
+  <div class="gallery-grid">
+   <button type="button" data-full="assets/interior-1600.webp" aria-label="Gastraum vergrößern"><img src="assets/interior-800.webp" alt="Innenraum des NOIR" loading="lazy"></button>
+   <button type="button" data-full="assets/steak-1600.webp" aria-label="Hauptgericht vergrößern"><img src="assets/steak-800.webp" alt="Fleischgericht aus der Küche" loading="lazy"></button>
+   <button type="button" data-full="assets/cocktail-1200.webp" aria-label="Cocktail vergrößern"><img src="assets/cocktail-800.webp" alt="Cocktail an der Bar" loading="lazy"></button>
+   <button type="button" data-full="assets/dessert-1200.webp" aria-label="Dessert vergrößern"><img src="assets/dessert-800.webp" alt="Dessert aus der Küche" loading="lazy"></button>
+   <button type="button" data-full="assets/table-setting-1600.webp" aria-label="Tischdekoration vergrößern"><img src="assets/table-setting-800.webp" alt="Gedeckter Tisch" loading="lazy"></button>
+  </div>
+ </div>
+</section>
+<section class="section booking" id="booking">
+ <div class="wrap booking-layout">
+  <div class="booking-copy"><div class="eyebrow" data-i18n="bookingKicker">Ihr Platz wartet</div><h2 data-i18n="bookingTitle">Wir freuen uns auf Sie.</h2><p data-i18n="bookingText">Reservierungen werden derzeit telefonisch oder per E-Mail entgegengenommen. Das Online-Formular wird nach Einrichtung des Buchungssystems freigeschaltet.</p><div class="booking-note">NOIR · RESERVIERUNG<br>Telefonisch oder per E-Mail erreichbar</div></div>
+  <form class="booking-form" id="booking-form">
+   <div class="field"><label for="booking-name" data-i18n="bookingName">Ihr Name</label><input id="booking-name" name="name" autocomplete="name" required></div>
+   <div class="field"><label for="booking-email" data-i18n="bookingEmail">E-Mail-Adresse</label><input id="booking-email" name="email" type="email" autocomplete="email" required></div>
+   <div class="field"><label for="booking-date" data-i18n="bookingDate">Wunschtermin</label><input id="booking-date" name="date" type="date" required></div>
+   <div class="field"><label for="booking-time" data-i18n="bookingTime">Uhrzeit</label><select id="booking-time" name="time"><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
+   <div class="field"><label for="booking-guests" data-i18n="bookingGuests">Personen</label><select id="booking-guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+   <div class="field"><label for="booking-message" data-i18n="bookingMessage">Nachricht (optional)</label><input id="booking-message" name="message"></div>
+   <button class="btn" id="booking-submit" type="submit" data-i18n="bookingSubmit" disabled>Online-Anfrage bald verfügbar</button>
+   <p class="form-status" id="form-status" role="status" data-i18n="bookingDisabled">Die Online-Reservierung ist noch nicht aktiviert. Bitte kontaktieren Sie uns telefonisch oder per E-Mail.</p>
+  </form>
+ </div>
+</section>
+<section class="section" id="contact">
+ <div class="wrap contact-layout">
+  <div class="contact-copy"><div class="eyebrow" data-i18n="contactKicker">Besuchen Sie uns</div><h2 data-i18n="contactTitle">Wir sind für Sie da.</h2>
+   <div class="contact-list">
+    <div class="contact-row"><small data-i18n="address">Adresse</small><strong id="restaurant-address">Friedrichstraße 112, Berlin</strong></div>
+    <div class="contact-row"><small data-i18n="phone">Telefon</small><a id="restaurant-phone" href="tel:+493012345678">+49 30 1234 5678</a></div>
+    <div class="contact-row"><small data-i18n="email">E-Mail</small><a id="restaurant-email" href="mailto:reservierung@noir-berlin.de">reservierung@noir-berlin.de</a></div>
+    <div class="contact-row"><small data-i18n="hours">Öffnungszeiten</small><div id="opening-hours"></div></div>
+   </div>
+   <a class="btn btn-line" id="directions" href="#" target="_blank" rel="noopener" data-i18n="directions">Route planen <span class="arrow">↗</span></a>
+  </div>
+  <div class="contact-map"><iframe class="map-frame" id="map-frame" title="Karte mit dem Standort des Restaurants" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe></div>
+ </div>
+</section>
+</main>
+<footer class="footer">
+ <div class="wrap">
+  <div class="footer-top">
+   <div class="footer-brand"><strong>NOIR</strong><p>Contemporary dining.<br>Ein Ort für besondere Abende.</p></div>
+   <div><h4 data-i18n="contact">Kontakt</h4><div class="footer-links"><a href="#contact" id="footer-address">Friedrichstraße 112, Berlin</a><a href="tel:+493012345678">+49 30 1234 5678</a><a href="mailto:reservierung@noir-berlin.de">reservierung@noir-berlin.de</a></div></div>
+   <div><h4 data-i18n="legal">Rechtliches</h4><div class="footer-links"><a href="impressum.html" data-i18n="imprint">Impressum</a><a href="datenschutz.html" data-i18n="privacy">Datenschutz</a><a href="#booking" data-i18n="booking">Reservierung</a></div></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> NOIR · <span data-i18n="rights">Alle Rechte vorbehalten.</span></span><span>Designed for memorable dining</span></div>
+ </div>
+</footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galerieansicht" aria-hidden="true"><button id="lightbox-close" type="button" aria-label="Schließen">×</button><img id="lightbox-image" src="" alt="Vergrößerte Aufnahme aus der NOIR Galerie"></div>
+</body>
+</html>
