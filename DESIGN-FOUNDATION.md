@@ -87,3 +87,23 @@ Editorial contemporary dining: warm ivory surfaces, charcoal sections, muted bra
 - Demo contact details, menu prices, address, map location, event content and imagery must be replaced with a real restaurant's verified information.
 - Legal pages remain templates and require the actual operator's details and qualified review.
 - Real online booking is still not connected.
+
+
+## Responsive layout audit — 2026-11-29
+
+### Static issues found and corrected
+- Added a tablet navigation breakpoint at 900px so the desktop link row is replaced by the compact menu before it becomes crowded.
+- Kept the existing 760px phone breakpoint, which adjusts the menu panel to the shorter mobile header.
+- Removed the mobile rule that hid the final gallery image; all five gallery items now have a place in the two-column mobile grid.
+- Added the missing initial `aria-pressed="false"` state to the main-courses menu tab.
+
+### Responsive rules reviewed
+- Main content wrapper uses a fluid width with fixed side gutters.
+- Two-column content sections collapse to one column at 760px.
+- Menu list and booking form collapse to one column on phones.
+- Gallery switches from a three-column desktop grid to a two-column mobile grid.
+- Map height is reduced on phones; images use `max-width:100%` and `object-fit:cover`.
+- Reduced-motion preference disables reveal movement and transitions.
+
+### Browser-only checks still outstanding
+No live browser/device emulation was available during this pass. Actual screenshots, computed overflow measurements, touch interaction, font loading, image crop review, and visual inspection at representative widths (1440px, 1024px, 768px, 390px and 320px) remain to be performed in a browser before calling responsive QA complete.
