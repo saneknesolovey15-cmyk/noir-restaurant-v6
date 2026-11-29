@@ -454,6 +454,7 @@ footer .links a:hover{color:var(--gold2)}
 
 /* Booking demo confirmation and disclosure */
 .booking-demo-note{margin-top:12px;color:var(--muted);font-size:.78rem;line-height:1.6}
+.date-format-hint{display:block;margin-top:5px;color:var(--muted);font-size:.72rem;letter-spacing:.08em}
 .result.good .ok{border-color:var(--gold);color:var(--gold)}
 .result.good .acts .btn{min-width:190px}
 </style>
@@ -592,7 +593,7 @@ footer .links a:hover{color:var(--gold2)}
         </div>
         <div class="field"><label for="email" data-i18n="f.email"></label><input id="email" name="email" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required><div class="msg" data-i18n="e.email"></div></div>
         <div class="row">
-          <div class="field"><label for="date" data-i18n="f.date"></label><input id="date" name="date" type="date" required><div class="msg" data-i18n="e.date"></div></div>
+          <div class="field"><label for="date" data-i18n="f.date"></label><input id="date" name="date" type="text" inputmode="numeric" autocomplete="off" placeholder="TT.MM.JJJJ" aria-describedby="dateFormatHint" required><small class="date-format-hint" id="dateFormatHint">TT.MM.JJJJ</small><div class="msg" data-i18n="e.date"></div></div>
           <div class="field"><label for="guests" data-i18n="f.guests"></label><select id="guests" name="guests"></select></div>
         </div>
         <div class="field"><span class="lbl" id="timeLbl" data-i18n="f.time"></span>
@@ -1054,7 +1055,22 @@ $$('[data-count]').forEach(el=>co.observe(el));
 const form=$('#bookForm'),dateEl=$('#date'),guestsEl=$('#guests'),slotsEl=$('#slots'),submitBtn=$('#submitBtn');
 let chosen='';
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const today=new Date();today.setHours(0,0,0,0);const maxDate=new Date(today);maxDate.setMonth(maxDate.getMonth()+3);dateEl.min=iso(today);dateEl.max=iso(maxDate);
+const today=new Date();today.setHours(0,0,0,0);const maxDate=new Date(today);maxDate.setMonth(maxDate.getMonth()+3);
+const dateFormats={de:{placeholder:'TT.MM.JJJJ',hint:'TT.MM.JJJJ'},ru:{placeholder:'ДД.ММ.ГГГГ',hint:'ДД.ММ.ГГГГ'},en:{placeholder:'DD.MM.YYYY',hint:'DD.MM.YYYY'}};
+function parseDateValue(value){
+  const v=(value||'').trim();
+  const m=v.match(/^(\\d{2})[.\\/](\\d{2})[.\\/](\\d{4})$/);
+  if(!m)return '';
+  const day=Number(m[1]),month=Number(m[2]),year=Number(m[3]);
+  const d=new Date(year,month-1,day);
+  if(d.getFullYear()!==year||d.getMonth()!==month-1||d.getDate()!==day)return '';
+  return iso(d);
+}
+function formatDateInput(){
+  const f=dateFormats[lang]||dateFormats.de;
+  dateEl.placeholder=f.placeholder;
+  $('#dateFormatHint').textContent=f.hint;
+}
 
 function slotRange(day){ /* 0=Sun */
   const r=day===0?[12*60,20.5*60]:(day===5||day===6)?[17*60,23*60]:[17*60,22*60];
@@ -1062,9 +1078,10 @@ function slotRange(day){ /* 0=Sun */
 }
 function renderSlots(){
   slotsEl.innerHTML='';
-  if(!dateEl.value){slotsEl.innerHTML=`<span class="hint">${t('f.pickdate')}</span>`;chosen='';return}
-  const d=new Date(dateEl.value+'T00:00');
-  const isToday=dateEl.value===iso(today),nowMin=today.getHours()*60+today.getMinutes()+60;
+  const selectedDate=parseDateValue(dateEl.value);
+  if(!selectedDate){slotsEl.innerHTML=`<span class="hint">${t('f.pickdate')}</span>`;chosen='';return}
+  const d=new Date(selectedDate+'T00:00');
+  const isToday=selectedDate===iso(today),nowMin=today.getHours()*60+today.getMinutes()+60;
   const list=slotRange(d.getDay()).filter(s=>{const [h,m]=s.split(':').map(Number);return !isToday||h*60+m>=nowMin});
   if(!list.length){slotsEl.innerHTML=`<span class="hint">${t('f.noslots')}</span>`;chosen='';return}
   if(!list.includes(chosen))chosen='';
@@ -1085,7 +1102,7 @@ const rules={
   name:v=>v.trim().length>=2,
   phone:v=>/^[+()\d\s\-./]{7,}$/.test(v.trim())&&v.replace(/\D/g,'').length>=7,
   email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
-  date:v=>!!v&&v>=iso(today)&&v<=iso(maxDate)
+  date:v=>{const parsed=parseDateValue(v);return !!parsed&&parsed>=iso(today)&&parsed<=iso(maxDate)}
 };
 Object.keys(rules).forEach(id=>$('#'+id).addEventListener('input',e=>e.target.closest('.field').classList.remove('err')));
 
@@ -1127,8 +1144,7 @@ function setLang(l){
   try{localStorage.setItem('noir_lang',l)}catch(_){}
   document.documentElement.lang=l;
   // Native date controls use the language of the input, which may differ from the page UI.
-  const dateLocale={ru:'ru-RU',de:'de-DE',en:'en-GB'}[l]||'de-DE';
-  dateEl.lang=dateLocale;
+  formatDateInput();
   dateEl.closest('.field').lang=dateLocale;
   document.title=t('meta.title');metaDesc.content=t('meta.desc');ogT.content=t('meta.title');ogD.content=t('meta.desc');
   $$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
@@ -1136,7 +1152,7 @@ function setLang(l){
   $$('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));
   $$('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
-  renderMenu();renderGalleryText();renderGuests();renderSlots();
+  renderMenu();renderGalleryText();renderGuests();renderSlots();formatDateInput();
   submitBtn.textContent=t('f.submit');
   if(lb.classList.contains('open'))lbImg.alt=tr(GAL[cur][1]);
   watch();
