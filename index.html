@@ -620,7 +620,7 @@ footer .links a:hover{color:var(--gold2)}
         <p data-i18n="err.text"></p>
         <div class="acts">
           <a class="btn solid" id="mailFallback" href="#" data-i18n="err.mail"></a>
-          <button class="btn" type="button" id="retry" data-i18n="err.retry"></button>
+          <button class="btn" type="button" id="retryFail" data-i18n="err.retry"></button>
         </div>
       </div>
     </div>
@@ -1110,6 +1110,7 @@ form.addEventListener('submit',e=>{
   showPanel('success');
 });
 $('#retry').onclick=()=>showPanel('form');
+$('#retryFail').onclick=()=>showPanel('form');
 
 /* ---------- Map (loaded on demand) ---------- */
 $('#showMap').onclick=()=>{
